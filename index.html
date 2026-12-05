@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8 / 16 · 数智研创团队工作汇报</title>
+<style>
+:root{
+  --bg:#050e1e;
+  --panel:linear-gradient(155deg,rgba(13,32,58,.94),rgba(7,18,34,.8));
+  --panel2:linear-gradient(155deg,rgba(11,28,52,.78),rgba(6,16,30,.6));
+  --line:rgba(104,158,222,.24);
+  --line-hi:rgba(96,180,255,.5);
+  --cyan:#4ed7e8;
+  --blue:#3b8fe8;
+  --gold:#e3ba74;
+  --text:#eef5ff;
+  --dim:#b7c9e0;
+  --dim2:#93a9c5;
+  --font:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Source Han Sans SC","Noto Sans SC",sans-serif;
+  --display:"Bahnschrift","DIN Alternate","Segoe UI",var(--font);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#02060e;color:var(--text);font-family:var(--font);overflow:hidden;-webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.stage{width:1280px;height:720px;position:relative;flex:0 0 auto;transform-origin:center center}
+
+/* ---------- 页面基础 ---------- */
+.slide{
+  position:absolute;inset:0;padding:44px 60px 30px;overflow:hidden;
+  background:#050e1e url(assets/bg-content.png) center/cover no-repeat;
+  opacity:0;visibility:hidden;transform:scale(.994);
+  transition:opacity .42s ease,transform .42s ease;
+}
+.slide.active{opacity:1;visibility:visible;transform:none;z-index:2}
+.slide::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(105% 75% at 50% -10%,rgba(28,86,168,.3),transparent 62%),
+    linear-gradient(180deg,rgba(3,9,20,.16),rgba(3,9,20,.28) 55%,rgba(3,9,20,.6));
+}
+.slide::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(78% 60% at 48% 46%,transparent 52%,rgba(2,6,14,.55) 100%);
+}
+.slide > *{position:relative;z-index:2}
+.ghost{
+  position:absolute;right:206px;top:14px;z-index:1;pointer-events:none;
+  font-family:var(--display);font-size:154px;font-weight:800;line-height:1;
+  letter-spacing:-5px;color:rgba(90,170,255,.045);
+}
+
+/* ---------- 页眉 ---------- */
+.head{display:flex;justify-content:space-between;align-items:stretch;height:80px}
+.head-left{display:flex;gap:16px;align-items:stretch}
+.sec{
+  width:58px;flex:0 0 58px;display:flex;flex-direction:column;align-items:center;
+  padding-right:14px;border-right:1px solid var(--line);
+}
+.sec-num{font-family:var(--display);font-size:27px;font-weight:700;line-height:1;color:var(--cyan);letter-spacing:1px}
+.sec-name{margin-top:7px;font-size:10px;letter-spacing:1.2px;color:var(--dim2);white-space:nowrap}
+.sec-word{font-size:16px;letter-spacing:3px;color:var(--cyan);writing-mode:vertical-rl;margin-top:2px}
+.head-text{padding-top:1px}
+.head h2{margin:0;font-size:26px;line-height:1.22;font-weight:700;letter-spacing:1px}
+.head h2 em{font-style:normal;color:var(--cyan)}
+.head h2.long{font-size:23px;letter-spacing:.5px}
+.head .sub{margin:7px 0 0;font-size:13.5px;color:var(--dim);letter-spacing:.5px}
+.head-rule{height:1px;margin-top:11px;position:relative;background:linear-gradient(90deg,rgba(96,170,255,.44),rgba(96,170,255,.04))}
+.head-rule::before{content:"";position:absolute;left:0;top:-1px;width:40px;height:3px;background:var(--cyan)}
+.brand{display:flex;flex-direction:column;align-items:flex-end;gap:1px;z-index:3}
+.brand img{width:116px;height:auto;opacity:.98;filter:drop-shadow(0 2px 8px rgba(2,7,16,.75))}
+.brand span{font-size:10px;letter-spacing:3px;color:#dbe8f6}
+
+/* ---------- 页脚 ---------- */
+.ft{
+  position:absolute;left:60px;right:60px;bottom:18px;z-index:3;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;letter-spacing:1.4px;color:var(--dim2);
+}
+.ft::before{content:"";position:absolute;left:0;right:0;top:-8px;height:1px;
+  background:linear-gradient(90deg,rgba(96,170,255,.34),rgba(96,170,255,.04))}
+.ft .pg b{color:#e6f1ff;font-family:var(--display);font-size:11.5px;letter-spacing:1px}
+.ft .pg i{font-style:normal;color:var(--cyan);margin:0 4px}
+
+/* ---------- 封面 ---------- */
+.cover{
+  padding:0;
+  background:#03070f url(assets/cover-visual.png) right center/auto 100% no-repeat;
+}
+.cover::before{
+  background:
+    linear-gradient(90deg,rgba(2,8,18,.98) 0%,rgba(3,10,22,.96) 34%,rgba(3,10,22,.6) 52%,rgba(3,10,22,.12) 74%,rgba(3,10,22,.06) 100%),
+    linear-gradient(180deg,rgba(2,7,16,.28),transparent 30%,rgba(2,7,16,.5));
+}
+.cover::after{
+  background:
+    linear-gradient(90deg,rgba(2,8,18,.16),transparent 56%),
+    radial-gradient(70% 80% at 84% 50%,transparent 34%,rgba(2,7,16,.22) 100%);
+}
+.cover-brand{position:absolute;top:36px;right:56px}
+.cover-brand img{width:132px}
+.cover-ring{position:absolute;border:1px solid rgba(78,215,232,.14);border-radius:50%;pointer-events:none;z-index:1}
+.cover-ring.r1{width:250px;height:250px;right:170px;top:230px}
+.cover-ring.r2{width:390px;height:390px;right:100px;top:160px;border-style:dashed;opacity:.55}
+.cover-ring.r3{width:540px;height:540px;right:25px;top:85px;opacity:.32}
+.cover-year{
+  position:absolute;right:72px;bottom:52px;z-index:1;pointer-events:none;
+  font-family:var(--display);font-size:210px;font-weight:800;line-height:1;letter-spacing:-8px;
+  color:rgba(90,170,255,.055);
+}
+.cover-body{position:relative;z-index:3;height:100%;padding:0 78px;display:flex;flex-direction:column;justify-content:center}
+.cover-org{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:4px;color:var(--cyan);font-weight:600;margin-bottom:24px}
+.cover-org i{width:30px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
+.cover-title-wrap{display:flex;align-items:stretch;gap:18px}
+.cover-bar{width:4px;flex:0 0 4px;background:linear-gradient(180deg,var(--gold),var(--cyan) 55%,rgba(78,215,232,.08));border-radius:1px}
+.cover h1{
+  margin:0;font-size:59px;line-height:1.16;font-weight:800;letter-spacing:4px;
+  background:linear-gradient(180deg,#ffffff 18%,#d8e9ff 60%,#8cc3ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.cover-sub{margin:30px 0 0 22px;font-size:18px;line-height:1.7;color:#bdd6f4;letter-spacing:.6px;max-width:720px}
+.cover-sub b{color:var(--cyan);font-weight:700}
+.cover-meta{margin:38px 0 0 22px;display:flex;align-items:center;gap:14px;font-size:11.5px;letter-spacing:1.5px;color:var(--dim)}
+.cover-meta span{color:var(--dim2)}
+.cover-meta b{font-family:var(--display);font-size:15px;letter-spacing:1px;color:#eaf4ff;font-weight:600}
+.cover-meta::before{content:"";width:1px;height:22px;background:rgba(96,170,255,.35)}
+
+/* ---------- 目录 ---------- */
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:18px;position:relative;z-index:2}
+.toc-item{position:relative;display:flex;align-items:center;gap:18px;padding:16px 22px;min-height:148px;overflow:hidden;
+  border:1px solid rgba(104,158,222,.3);border-radius:4px;
+  background:linear-gradient(135deg,rgba(16,40,72,.88),rgba(7,19,36,.72));
+  transition:border-color .25s,background .25s}
+.toc-item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--cyan),rgba(78,215,232,.1))}
+.toc-item::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,rgba(78,215,232,.55),transparent 72%);
+  transform:scaleX(.28);transform-origin:left;transition:transform .3s}
+.toc-item:hover{border-color:rgba(78,215,232,.6);background:linear-gradient(135deg,rgba(20,54,90,.92),rgba(8,22,42,.8))}
+.toc-item:hover::after{transform:scaleX(1)}
+.toc-num{font-family:var(--display);font-size:44px;font-weight:800;line-height:1;letter-spacing:0;
+  color:var(--cyan);text-shadow:0 0 20px rgba(78,215,232,.35);min-width:66px}
+.toc-txt h3{margin:0;font-size:21px;font-weight:700;letter-spacing:.5px;color:#f4f9ff}
+.toc-txt h3 b{color:var(--cyan);font-weight:700}
+.toc-txt .sub{margin:8px 0 0;font-size:14.5px;line-height:1.65;color:#a9c1dd;letter-spacing:.2px}
+.toc-txt .sub.mute{color:var(--dim2)}
+
+/* ---------- 第3页 四象限 ---------- */
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.kcard{
+  position:relative;height:256px;padding:18px 20px 14px;overflow:hidden;
+  background:var(--panel);border:1px solid var(--line);border-radius:4px;
+}
+.kcard::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  background:linear-gradient(90deg,var(--ac),rgba(255,255,255,0) 78%)}
+.kcard::after{content:"";position:absolute;right:10px;top:10px;width:16px;height:16px;
+  border-top:1px solid var(--ac);border-right:1px solid var(--ac);opacity:.45}
+.kwm{position:absolute;right:12px;bottom:-26px;font-size:112px;font-weight:800;line-height:1;
+  color:rgba(100,180,255,.055);pointer-events:none;z-index:0}
+.kc-head,.kc-stats,.kl{position:relative;z-index:1}
+.kc-head{display:flex;align-items:center;gap:12px}
+.seal{
+  width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;
+  border:1px solid var(--ac);border-radius:2px;color:var(--ac);
+  font-size:20px;font-weight:700;background:var(--ac-soft);
+}
+.kc-head h3{margin:0;font-size:15.5px;font-weight:700;letter-spacing:.6px}
+.kc-stats{display:flex;gap:24px;margin:12px 0 10px;padding:9px 0;border-top:1px solid rgba(104,158,222,.16);border-bottom:1px solid rgba(104,158,222,.16)}
+.kc-stats .n{font-family:var(--display);font-size:22px;font-weight:700;line-height:1;color:#eef6ff;letter-spacing:.4px}
+.kc-stats .n i{font-style:normal;font-family:var(--font);font-size:10px;color:var(--dim);margin-left:3px;letter-spacing:.5px}
+.kc-stats .n.hl{color:var(--cyan)}
+.kc-stats .n.gold{color:var(--gold)}
+.kc-stats .l{margin-top:5px;font-size:11.5px;color:var(--dim2);letter-spacing:.5px}
+.kl{list-style:none;margin:0;padding:0;font-size:12.3px;line-height:1.58;color:var(--dim)}
+.kl li{position:relative;padding-left:11px;margin-bottom:2px}
+.kl li::before{content:"";position:absolute;left:0;top:8px;width:3px;height:3px;background:var(--ac)}
+.kl b{color:#eaf3ff;font-weight:600}
+
+/* ---------- 第4页 单轴时间线 ---------- */
+.s4{display:flex;flex-direction:column}
+.phase-row{display:grid;grid-template-columns:3fr 4fr 1fr;margin-top:20px;height:auto}
+.pband{position:relative;padding:10px 16px 0;border-top:1px solid rgba(96,170,255,.38)}
+.pband::before{content:"";position:absolute;left:0;top:-3px;width:6px;height:6px;background:var(--pc,var(--cyan))}
+.pband::after{content:"";position:absolute;left:0;top:26px;width:1px;height:92px;
+  background:linear-gradient(180deg,rgba(96,170,255,.3),rgba(96,170,255,0))}
+.pband .pn{font-family:var(--display);font-size:10.5px;letter-spacing:1.6px;color:var(--pc,var(--cyan))}
+.pband h3{margin:5px 0 0;font-size:15px;font-weight:700;letter-spacing:1px}
+.timeline{position:relative;margin:auto 0;padding:26px 0 8px}
+.tl-line{position:absolute;left:0;right:0;top:98px;height:1px;
+  background:linear-gradient(90deg,rgba(96,170,255,.18),rgba(96,170,255,.55) 70%,rgba(227,186,116,.8))}
+.tl-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.node{position:relative;text-align:center;padding:0 8px}
+.node .tag{display:none}
+.node .date{height:56px;display:flex;align-items:flex-end;justify-content:center;position:relative;z-index:1;
+  font-family:var(--display);font-size:15px;letter-spacing:.5px;color:#bdd4ec}
+.node .dot{height:32px;display:grid;place-items:center;position:relative;z-index:2}
+.node .dot i{width:8px;height:8px;border-radius:50%;background:#2a6fab;border:1px solid rgba(160,220,255,.6)}
+.node .desc{position:relative;z-index:1;font-size:12px;line-height:1.6;color:var(--dim);margin:8px auto 0;max-width:140px;min-height:70px}
+.node.key::before{content:"";position:absolute;left:-5px;right:-5px;top:-6px;bottom:-6px;z-index:0;border-radius:3px;
+  background:linear-gradient(180deg,rgba(20,88,118,.42),rgba(20,88,118,.06));
+  border:1px solid rgba(78,215,232,.32);border-top:2px solid rgba(78,215,232,.85)}
+.node.key .date{font-size:20px;font-weight:800;color:#9df3fb;letter-spacing:0;text-shadow:0 0 16px rgba(78,215,232,.35)}
+.node.key .dot i{width:12px;height:12px;background:var(--cyan);border-color:#c8f6fc;box-shadow:0 0 0 5px rgba(78,215,232,.14),0 0 18px rgba(78,215,232,.85)}
+.node.key .desc{color:#dcf1fb;font-weight:600}
+.node.final::before{content:"";position:absolute;left:-9px;right:-9px;top:-12px;bottom:-8px;z-index:0;border-radius:3px;
+  background:linear-gradient(180deg,rgba(227,186,116,.26),rgba(227,186,116,.05));
+  border:1px solid rgba(227,186,116,.5);border-top:3px solid var(--gold);
+  box-shadow:0 0 30px rgba(227,186,116,.16)}
+.node.final .date{font-size:26px;font-weight:800;color:#ffd89a;letter-spacing:0;text-shadow:0 0 20px rgba(227,186,116,.5)}
+.node.final .dot i{width:15px;height:15px;background:var(--gold);border-color:#ffe7b9;box-shadow:0 0 0 6px rgba(227,186,116,.16),0 0 24px rgba(227,186,116,.9)}
+.node.final .dot::before{content:"";position:absolute;width:34px;height:34px;border:1px solid rgba(227,186,116,.4);border-radius:50%}
+.node.final .desc{max-width:124px;padding:0;font-size:13px;font-weight:700;color:#f6e3bd;
+  border:none;background:transparent}
+.ps-wrap{display:grid;grid-template-columns:3fr 4fr 1.75fr;border-top:1px solid var(--line);margin-top:4px;flex:0 0 auto}
+.ps{position:relative;display:flex;align-items:center;gap:13px;padding:15px 18px;
+  border-right:1px solid rgba(104,158,222,.14);overflow:hidden}
+.ps:last-child{border-right:none}
+.ps .no{flex:0 0 auto;font-family:var(--display);font-size:31px;font-weight:800;line-height:1;
+  letter-spacing:-1px;color:rgba(110,190,255,.3)}
+.ps p{position:relative;margin:0;font-size:12px;line-height:1.7;color:var(--dim);letter-spacing:.2px;z-index:1}
+.ps.final{background:linear-gradient(180deg,rgba(70,52,20,.16),transparent)}
+.ps.final .no{color:rgba(227,186,116,.55)}
+.ps.final p{color:#f0dcb4;font-weight:600;font-size:12.5px}
+
+/* ---------- 第5页 场景与架构 ---------- */
+.scene{display:grid;grid-template-columns:360px 1fr;gap:26px;margin-top:14px;height:474px}
+.text-panel{position:relative;display:flex;flex-direction:column;padding:18px 20px 16px;background:var(--panel2);border-left:3px solid var(--gold);overflow:hidden}
+.text-panel::before{content:"“";position:absolute;right:12px;top:-22px;font-size:120px;line-height:1;color:rgba(227,186,116,.08);font-family:Georgia,serif}
+.quote{position:relative;display:inline-block;align-self:flex-start;margin:0 0 14px;
+  padding:7px 14px 7px 12px;border:1px solid rgba(227,186,116,.48);border-radius:2px;
+  background:linear-gradient(90deg,rgba(227,186,116,.16),rgba(227,186,116,.02));
+  font-size:22px;font-weight:800;letter-spacing:1.5px;color:#f6d79f;
+  text-shadow:0 0 22px rgba(227,186,116,.28)}
+.quote::before{content:"";display:inline-block;vertical-align:middle;margin-right:9px;width:4px;height:15px;background:var(--gold);box-shadow:0 0 10px rgba(227,186,116,.6)}
+.quote b{color:#ffe3ac}
+.text-panel p{position:relative;margin:0 0 9px;font-size:12.5px;line-height:1.88;color:var(--dim);text-align:justify;letter-spacing:.1px}
+.text-panel p b{color:#f5c96b;font-weight:700}
+.tags{position:relative;display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.tags span{font-size:10.5px;letter-spacing:.6px;padding:4px 9px;color:#f3d49b;
+  border:1px solid rgba(227,186,116,.42);background:rgba(227,186,116,.09);border-radius:2px}
+.flow{position:relative;display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:13px;border-top:1px solid rgba(104,158,222,.18)}
+.flow::before{content:"全流程";position:absolute;left:0;top:-6px;padding:0 6px;background:#08192d;
+  font-size:9.5px;letter-spacing:1.2px;color:var(--dim2)}
+.flow b{font-size:10px;font-weight:600;color:#d9ecff;padding:4px 5px;white-space:nowrap;
+  border:1px solid rgba(96,158,222,.24);background:rgba(14,40,72,.4);border-radius:2px}
+.arch-wrap{display:flex;flex-direction:column;min-width:0}
+.arch-cap{display:flex;align-items:center;gap:10px;height:22px;font-size:11.5px;letter-spacing:1.2px;color:#d5e8fb}
+.arch-cap::before{content:"";width:18px;height:1px;background:var(--cyan)}
+.arch-cap span{margin-left:auto;font-size:10.5px;letter-spacing:.6px;color:var(--dim2)}
+.arch-frame{position:relative;flex:1;margin-top:8px;padding:6px;cursor:zoom-in;
+  border:1px solid rgba(96,170,255,.35);background:#061326}
+.arch-frame img{display:block;width:100%;height:100%;object-fit:contain}
+.arch-frame::before,.arch-frame::after{content:"";position:absolute;width:16px;height:16px;pointer-events:none}
+.arch-frame::before{left:-1px;top:-1px;border-left:2px solid var(--cyan);border-top:2px solid var(--cyan)}
+.arch-frame::after{right:-1px;bottom:-1px;border-right:2px solid var(--cyan);border-bottom:2px solid var(--cyan)}
+.zoom-hint{position:absolute;right:9px;bottom:8px;display:flex;align-items:center;gap:5px;
+  font-size:10.5px;letter-spacing:.5px;color:#c8ddf2;background:rgba(4,12,24,.78);
+  border:1px solid rgba(96,170,255,.28);padding:3px 8px;border-radius:2px}
+.zoom-hint svg{width:12px;height:12px}
+
+/* ---------- 第6页 三线并进 ---------- */
+.tri{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:14px;height:520px;margin-top:14px}
+.big{position:relative;display:flex;flex-direction:column;padding:18px 18px 16px;overflow:hidden;
+  background:var(--panel);border:1px solid var(--line);border-radius:4px}
+.big::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--ac),transparent 85%)}
+.big::after{content:"";position:absolute;right:12px;top:12px;width:16px;height:16px;border-top:1px solid var(--ac);border-right:1px solid var(--ac);opacity:.45}
+.big-wm{position:absolute;right:6px;bottom:-32px;font-family:var(--display);font-size:124px;font-weight:800;line-height:1;
+  letter-spacing:-5px;color:rgba(100,180,255,.05);pointer-events:none;z-index:0}
+.big-hd{position:relative;z-index:1;display:flex;align-items:baseline;gap:10px;padding-bottom:10px;
+  border-bottom:1px solid rgba(104,158,222,.18)}
+.big-hd .no{font-family:var(--display);font-size:11px;letter-spacing:1.2px;color:var(--ac)}
+.big-hd h3{margin:0;font-size:17px;font-weight:700;letter-spacing:1px}
+.big-stats{position:relative;z-index:1;display:flex;gap:28px;padding:13px 0 11px;
+  border-bottom:1px solid rgba(104,158,222,.14)}
+.big-stats .n{font-family:var(--display);font-size:27px;font-weight:700;line-height:1;letter-spacing:.5px;color:#f3f9ff}
+.big-stats .n em{font-style:normal;font-family:var(--font);font-size:11px;color:var(--dim);margin-left:3px}
+.big-stats .n.c1{color:var(--cyan)}
+.big-stats .n.c2{color:#79b9ff}
+.big-stats .n.c3{color:var(--gold)}
+.big-stats .l{margin-top:5px;font-size:11px;color:var(--dim2);letter-spacing:.5px}
+.big-stats .n.sm{font-family:var(--font);font-size:21px;font-weight:700;line-height:32px;letter-spacing:1px;color:#e8f2ff}
+.details{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:space-between;margin-top:16px;padding-bottom:4px}
+.dline{position:relative;padding-left:11px;font-size:12px;line-height:1.72;color:var(--dim)}
+.dline::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;background:var(--ac)}
+.dline b{font-family:var(--display);font-size:14px;font-weight:700}
+.dline .n1{color:var(--cyan)}
+.dline .n2{color:#79b9ff}
+.dline .n3{color:var(--gold)}
+.blist{list-style:none;margin:14px 0 0;padding:0;position:relative;z-index:1;
+  font-size:11.5px;line-height:1.62;color:var(--dim)}
+.blist li{position:relative;padding-left:10px;margin-bottom:6px}
+.blist li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;background:var(--ac)}
+.blist b{color:#eaf4ff;font-weight:700}
+.mini{position:relative;z-index:1;margin-top:auto;padding-top:11px;border-top:1px solid rgba(104,158,222,.18)}
+.mini-hd{display:flex;align-items:center;gap:7px;margin-bottom:8px;font-size:11px;letter-spacing:1.6px;color:#cfe4fa}
+.mini-hd i{width:5px;height:5px;background:var(--cyan);box-shadow:0 0 8px rgba(78,215,232,.7)}
+.mini-band{display:flex;align-items:flex-start;gap:6px;margin-bottom:4px;padding:4px 6px;
+  background:rgba(8,22,42,.55);border:1px solid rgba(86,142,212,.14);border-radius:2px}
+.mini-label{flex:0 0 66px;font-size:9.8px;font-weight:700;color:#d6e8fb;line-height:1.4;
+  border-right:1px solid rgba(104,158,222,.18);padding-right:5px}
+.mini-chips{display:flex;flex-wrap:wrap;gap:3px}
+.mini-chips span{font-size:9.2px;line-height:1;padding:3px 5px;border-radius:2px;color:#cfe2f7;
+  background:rgba(26,62,108,.45);border:1px solid rgba(96,158,222,.2);white-space:nowrap}
+.mini-band.app .mini-chips span{border-color:rgba(78,215,232,.3)}
+.mini-band.infra .mini-chips span{border-color:rgba(227,186,116,.28);color:#e8d5b0}
+.app-shot{position:relative;z-index:1;flex:1;min-height:0;margin-top:14px;display:flex;align-items:center;justify-content:center}
+.app-shot img,.panel-shot img,.s1 img,.s2 img,.s3 img,.s4 img{cursor:zoom-in;transition:filter .2s}
+.app-shot img:hover,.panel-shot img:hover,.s1 img:hover,.s2 img:hover,.s3 img:hover,.s4 img:hover{filter:brightness(1.1)}
+.app-shot img{max-width:100%;max-height:100%;object-fit:contain;border:3px solid rgba(180,215,255,.5);
+  border-radius:6px;box-shadow:0 12px 32px rgba(2,10,24,.6)}
+.app-cap{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:8px;
+  margin-top:12px;padding-top:10px;border-top:1px solid rgba(104,158,222,.18);font-size:10.5px;color:var(--dim2)}
+.app-cap b{color:#dcecff;font-weight:600;font-size:11px}
+
+/* ---------- 翻页控件 ---------- */
+#progress{position:fixed;left:0;top:0;height:2px;width:0;z-index:30;
+  background:linear-gradient(90deg,var(--cyan),var(--blue));box-shadow:0 0 12px rgba(78,215,232,.7);transition:width .35s ease}
+.nav{position:fixed;right:24px;bottom:24px;display:flex;gap:8px;z-index:30}
+.nav button{width:36px;height:36px;border-radius:50%;cursor:pointer;color:#bfe2ff;
+  background:rgba(8,22,42,.72);border:1px solid rgba(96,170,255,.35);
+  display:grid;place-items:center;transition:.2s;backdrop-filter:blur(6px)}
+.nav button:hover{border-color:var(--cyan);color:#fff;box-shadow:0 0 14px rgba(78,215,232,.35)}
+.nav button svg{width:15px;height:15px}
+#hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;
+  font-size:10.5px;letter-spacing:2px;color:rgba(160,188,220,.55);transition:opacity .3s}
+#hint.hide{opacity:0}
+#hint b{color:rgba(78,215,232,.75);font-weight:600}
+
+/* ---------- 架构大图 ---------- */
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(2,6,14,.96);
+  display:none;align-items:center;justify-content:center;padding:32px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:94vw;max-height:86vh;border:1px solid rgba(96,170,255,.45);
+  box-shadow:0 0 60px rgba(20,90,180,.45)}
+.lb-close{position:absolute;top:22px;right:26px;font-size:11.5px;letter-spacing:1px;color:var(--dim);
+  border:1px solid var(--line);padding:6px 12px;border-radius:2px;background:rgba(8,22,42,.6)}
+
+/* ---------- 统一字号：最小 14px，其余同比放大 ---------- */
+.head .sub{font-size:15.5px}
+.head h2{font-size:30px}
+.head h2.long{font-size:27px}
+.ft{font-size:14px}
+.ft .pg b{font-size:15px}
+.cover-org{font-size:14px}
+.cover-sub{font-size:20px}
+.cover-meta{font-size:14px}
+.cover-meta b{font-size:17px}
+.toc-txt .sub{font-size:14.5px}
+.toc-txt h3{font-size:21px}
+.kc-head h3{font-size:18px}
+.seal{font-size:22px}
+.kc-stats .n{font-size:26px}
+.kc-stats .n i{font-size:14px}
+.kc-stats .l{font-size:14px}
+.kc-stats{margin:11px 0 9px;padding:8px 0}
+.kl{font-size:14px;line-height:1.48}
+.kcard{height:262px}
+.pband .pn{font-size:14px}
+.pband h3{font-size:18px}
+.node .date{font-size:17px}
+.node.key .date{font-size:26px}
+.node.final .date{font-size:34px}
+.tl-grid{grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,1.35fr)}
+.phase-row{grid-template-columns:3fr 4fr 1.35fr}
+.node .desc{font-size:14px;line-height:1.6;max-width:142px}
+.node.key{padding:0 2px}
+.node.key .desc{max-width:150px}
+.node.final .desc{font-size:15px}
+.ps .no{font-size:34px}
+.ps p{font-size:14px}
+.ps.final p{font-size:14.5px}
+.scene{grid-template-columns:430px 1fr;gap:22px}
+.quote{font-size:24px}
+.text-panel p{font-size:14px;line-height:1.82}
+.tags span{font-size:14px}
+.flow::before{font-size:14px}
+.flow b{font-size:14px;padding:4px 6px}
+.arch-cap{font-size:15px}
+.arch-cap span{font-size:14px}
+.zoom-hint{font-size:14px}
+.big-hd .no{font-size:14px}
+.big-hd h3{font-size:20px}
+.big-stats .n{font-size:32px}
+.big-stats .n em{font-size:14px}
+.big-stats .l{font-size:14px}
+.dline{font-size:14px;line-height:1.55}
+.dline b{font-size:16px}
+.blist{font-size:14px;line-height:1.6}
+.mini-hd{font-size:14px}
+.mini-label{flex:0 0 80px;font-size:14px;line-height:1.25}
+.mini-chips span{font-size:14px;padding:3px 5px}
+.mini-band{padding:3px 6px;gap:5px}
+.app-cap{font-size:14px}
+.app-cap b{font-size:14px}
+.tri{grid-template-columns:1fr 1.9fr 0.95fr}
+.big{padding:16px 16px 14px}
+.app-cap{display:block}
+.app-cap span{display:block;margin-top:4px}
+#hint,.lb-close{font-size:14px}
+
+/* ---------- 第6页 事项分组 ---------- */
+.dgroup{font-size:14px;font-weight:700;letter-spacing:1px;color:#9fc4ee;margin:6px 0 2px}
+.dgroup:first-child{margin-top:0}
+.tri{grid-template-columns:1.15fr 1.65fr 0.9fr}
+
+/* ---------- 第7页 丰速办界面 ---------- */
+.p7{margin-top:14px}
+.shot-frame{position:relative;height:466px;border:1px solid rgba(96,170,255,.38);border-radius:4px;background:#081426;overflow:hidden;box-shadow:0 18px 44px rgba(2,8,18,.45)}
+.shot-bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:linear-gradient(180deg,rgba(14,34,60,.98),rgba(8,22,42,.98));border-bottom:1px solid rgba(96,170,255,.2)}
+.shot-bar i{width:8px;height:8px;border-radius:50%;background:#2e5f92}
+.shot-bar i:nth-child(1){background:#4ed7e8}
+.shot-bar span{margin-left:8px;font-size:14px;color:#b9d3ee;letter-spacing:.5px}
+.shot-bar .live{margin-left:auto;font-size:14px;letter-spacing:1px;color:var(--gold);border:1px solid rgba(227,186,116,.4);padding:2px 8px;border-radius:2px}
+.vid-wrap{position:relative;height:calc(100% - 34px);background:#040b16;display:flex;align-items:center;justify-content:center}
+.vid-wrap video{display:block;width:100%;height:100%;object-fit:contain;background:#040b16}
+.play-btn{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:0;background:radial-gradient(circle at 50% 50%,rgba(3,10,20,.12),rgba(3,10,20,.48));cursor:pointer;color:#eaf6ff}
+.play-ico{position:relative;width:76px;height:76px;border-radius:50%;border:2px solid rgba(120,225,255,.9);background:rgba(8,40,70,.6);box-shadow:0 0 0 10px rgba(78,215,232,.08),0 0 34px rgba(78,215,232,.4)}
+.play-ico::before{content:"";position:absolute;left:31px;top:23px;border-left:22px solid #a5f4ff;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.play-txt{font-size:15px;letter-spacing:2px;color:#cfefff;text-shadow:0 2px 8px rgba(2,8,18,.8)}
+.vid-wrap.playing .play-btn{display:none}
+.p7-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.p7-chips span{font-size:14px;padding:5px 10px;border:1px solid rgba(78,215,232,.28);background:rgba(18,58,88,.35);color:#c7eef5;border-radius:2px}
+
+/* ---------- 第8页 广州系列项目（垂直三行） ---------- */
+.gy{display:flex;flex-direction:column;gap:12px;height:512px;margin-top:14px}
+.gy-row{position:relative;display:grid;grid-template-columns:134px 1fr;gap:26px;align-items:center;padding:12px 24px;background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.gy-row.r25{flex:.92}
+.gy-row.r26{flex:1.16}
+.gy-row.r27{flex:1.08;border-color:rgba(227,186,116,.5);background:linear-gradient(100deg,rgba(64,48,22,.42),rgba(9,22,40,.9) 62%);box-shadow:0 0 30px rgba(227,186,116,.1)}
+.gy-row .yw{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border-right:1px solid rgba(104,158,222,.2);padding-right:18px;height:100%}
+.gy-row .y{font-family:var(--display);font-size:52px;font-weight:800;line-height:.95;color:rgba(90,170,255,.34);letter-spacing:1px}
+.gy-row .yl{display:flex;align-items:center;gap:8px;margin-top:6px;white-space:nowrap}
+.gy-row h3{margin:0;font-size:18px;letter-spacing:.5px}
+.gy-row .role{font-size:14px;color:var(--cyan);letter-spacing:.5px}
+.gy-row ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 30px;font-size:14.5px;line-height:1.66;color:var(--dim)}
+.gy-row li{position:relative;padding-left:11px}
+.gy-row li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;background:var(--cyan)}
+.gy-row.r27 .y{color:rgba(227,186,116,.6)}
+.gy-row.r27 .role{color:var(--gold)}
+.gy-row.r27 li::before{background:var(--gold)}
+.gy-row.r27::after{content:"";position:absolute;right:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--gold),rgba(227,186,116,0))}
+
+/* ---------- 第9/11页 双栏案例 ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;height:514px;margin-top:14px}
+.panel{position:relative;display:flex;flex-direction:column;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.panel::before{content:"";position:absolute;left:0;top:0;width:2px;height:100%;background:linear-gradient(180deg,var(--cyan),rgba(78,215,232,0))}
+.panel-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:10px;border-bottom:1px solid rgba(104,158,222,.18)}
+.panel-hd h3{margin:0;font-size:20px;letter-spacing:.5px}
+.panel-hd p{margin:6px 0 0;font-size:14px;color:var(--dim2)}
+.stat{text-align:right;flex:0 0 auto}
+.stat .k{font-size:14px;color:var(--dim2);letter-spacing:.5px}
+.stat .v{font-family:var(--display);font-size:26px;font-weight:700;line-height:1.12;color:var(--cyan)}
+.stat .v.sm{font-family:var(--font);font-size:16px;color:var(--gold)}
+.panel-desc{margin:11px 0 0;font-size:14px;line-height:1.72;color:var(--dim);text-align:justify}
+.panel-shot{flex:1;min-height:0;margin-top:12px;border:1px solid rgba(96,170,255,.22);background:#0a1526;border-radius:3px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.panel-shot img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+
+/* ---------- 第10页 市场推广 ---------- */
+.mkt{display:grid;grid-template-columns:0.95fr 1.85fr;gap:14px;height:512px;margin-top:14px}
+.mkt-l{display:flex;flex-direction:column;gap:12px;min-height:0}
+.feat{position:relative;flex:1;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.feat::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--cyan),transparent 85%)}
+.feat .no{font-family:var(--display);font-size:26px;font-weight:800;color:rgba(90,170,255,.5);line-height:1}
+.feat h3{margin:7px 0 0;font-size:17px;line-height:1.45;letter-spacing:.2px}
+.feat p{margin:9px 0 0;font-size:14px;line-height:1.72;color:var(--dim)}
+.feat.lead{border-color:rgba(227,186,116,.55);background:linear-gradient(120deg,rgba(66,50,22,.55),rgba(10,24,42,.92) 68%);box-shadow:0 0 30px rgba(227,186,116,.1)}
+.feat.lead::before{background:linear-gradient(90deg,var(--gold),transparent 85%)}
+.feat.lead .no{color:var(--gold);font-size:32px}
+.feat.lead h3{font-size:18px}
+.feat.lead p{color:#e2d3b4}
+.feat.second{border-color:rgba(78,215,232,.42);background:linear-gradient(120deg,rgba(16,60,78,.5),rgba(10,24,42,.92) 68%)}
+.feat.second .no{color:var(--cyan)}
+.mkt-r{display:grid;grid-template-rows:repeat(6,1fr);gap:8px}
+.mrow{display:flex;gap:10px;padding:8px 12px;background:var(--panel2);border:1px solid var(--line);border-left:2px solid rgba(104,158,222,.3);overflow:hidden}
+.mrow h4{margin:0;font-size:15px;line-height:1.32;letter-spacing:.2px;color:#dce9f8}
+.mrow p{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--dim)}
+
+/* ---------- 第12页 海外研报 ---------- */
+.p12-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:12px}
+.p12-head .lead{font-size:15px;letter-spacing:.4px;color:var(--dim)}
+.p12-head .lead b{color:var(--cyan)}
+.p12-kpis{display:flex;gap:28px;flex:0 0 auto}
+.p12-kpi .v{font-family:var(--display);font-size:25px;font-weight:700;line-height:1;color:var(--gold)}
+.p12-kpi .k{margin-top:6px;font-size:14px;color:var(--dim2)}
+.p12-desc{margin:11px 0 0;font-size:14px;line-height:1.72;color:var(--dim);text-align:justify}
+.stack{position:relative;height:382px;margin-top:10px}
+.stack figure{position:absolute;margin:0;border:2px solid rgba(160,205,255,.5);border-radius:4px;overflow:hidden;background:#0b1a2e;box-shadow:0 14px 34px rgba(2,8,18,.65)}
+.stack img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.stack .s1{left:0;top:0;width:322px;height:228px;z-index:4}
+.stack .s2{left:0;top:110px;width:404px;height:252px;z-index:5}
+.stack .s3{left:204px;top:0;width:486px;height:360px;z-index:2}
+.stack .s4{left:706px;top:0;width:424px;height:360px;z-index:3}
+.stack .s3 img{object-position:center 26%}
+
+/* ---------- 第13页 四层技术能力（金字塔结构图） ---------- */
+.arch{display:flex;flex-direction:column;align-items:center;height:520px;margin-top:12px}
+.arch-link{position:relative;width:2px;height:18px;background:linear-gradient(180deg,rgba(78,215,232,.75),rgba(78,215,232,.12));z-index:2}
+.arch-link::after{content:"";position:absolute;left:-4px;bottom:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid rgba(78,215,232,.75)}
+.al{position:relative;display:flex;align-items:stretch;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:var(--panel2)}
+.al-label{flex:0 0 196px;display:flex;flex-direction:column;justify-content:center;padding:0 16px;border-right:1px solid rgba(104,158,222,.2);background:rgba(5,16,30,.45)}
+.al-label .n{font-family:var(--display);font-size:14px;letter-spacing:2px;color:var(--ac)}
+.al-label b{font-size:19px;margin-top:2px;letter-spacing:.6px}
+.al-label em{font-style:normal;font-size:14px;color:var(--dim2);margin-top:5px}
+.al.l1{width:86%;height:88px;--ac:var(--cyan);border-color:rgba(78,215,232,.6);background:linear-gradient(100deg,rgba(16,70,92,.95),rgba(8,28,50,.92));box-shadow:0 0 32px rgba(78,215,232,.14)}
+.al.l2{width:92%;height:110px;--ac:#4c9cf0;border-color:rgba(76,156,240,.45)}
+.al.l3{width:97%;height:110px;--ac:#83bcff;border-color:rgba(131,188,255,.34)}
+.al.l4{width:100%;height:146px;--ac:var(--gold);border-color:rgba(227,186,116,.48);background:linear-gradient(100deg,rgba(60,46,22,.55),rgba(8,24,42,.92) 66%)}
+.al.l4::before{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:repeating-linear-gradient(90deg,rgba(227,186,116,.35) 0 3px,transparent 3px 12px)}
+.tiles{flex:1;display:grid;grid-template-columns:repeat(8,1fr);gap:8px;align-content:center;padding:12px 16px}
+.tile{position:relative;display:flex;align-items:center;justify-content:center;height:44px;font-size:14px;color:#dff8ff;background:linear-gradient(180deg,rgba(20,78,104,.9),rgba(10,40,66,.85));border:1px solid rgba(78,215,232,.34);border-radius:3px}
+.tile::before{content:"";position:absolute;left:8px;top:8px;width:4px;height:4px;border-radius:50%;background:var(--cyan)}
+.chips2,.chips3,.chips4{flex:1;display:grid;align-content:center;padding:10px 16px;gap:7px}
+.chips2{grid-template-columns:repeat(4,1fr)}
+.chips3{grid-template-columns:repeat(5,1fr)}
+.chips4{grid-template-columns:repeat(5,1fr);gap:8px 10px}
+.chips2 span,.chips3 span,.chips4 span{font-size:14px;white-space:nowrap;text-align:center;padding:6px 8px;border-radius:2px;color:#d7e9fc;background:rgba(22,56,98,.45);border:1px solid rgba(96,158,222,.26)}
+.chips2 span{border-left:2px solid rgba(76,156,240,.7)}
+.chips3 span{border-radius:20px;background:rgba(32,72,120,.4);border-color:rgba(131,188,255,.28)}
+.chips4 span{background:rgba(58,46,24,.5);border-color:rgba(227,186,116,.3);color:#f2dfbc}
+
+/* ---------- 第14页 知识产权（三栏差异化） ---------- */
+.ip3{display:grid;grid-template-columns:1fr 1fr 1.28fr;gap:14px;height:512px;margin-top:14px}
+.ipcol{position:relative;display:flex;flex-direction:column;padding:20px 20px 18px;border-radius:4px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.ipcol .cnt{position:absolute;right:12px;top:4px;font-family:var(--display);font-size:72px;font-weight:800;line-height:1;color:rgba(90,170,255,.08)}
+.ipcol h3{margin:0;font-size:21px;letter-spacing:.6px}
+.ipcol .sub{margin:7px 0 0;font-size:14.5px;color:var(--dim2);letter-spacing:.3px}
+.ipcol.soft{border-top:2px solid var(--cyan);background:linear-gradient(180deg,rgba(17,58,84,.42),rgba(7,18,34,.92) 62%)}
+.ipcol.soft .cnt{color:rgba(78,215,232,.1)}
+.ipcol.reg{border-top:2px solid #4c9cf0;background:linear-gradient(180deg,rgba(18,48,88,.34),rgba(7,18,34,.92) 62%)}
+.ipcol.reg .cnt{color:rgba(76,156,240,.1)}
+.ipcol.pat{border-top:2px solid var(--gold);background:linear-gradient(180deg,rgba(58,44,22,.32),rgba(7,18,34,.9) 55%)}
+.ipcol.pat .cnt{color:rgba(227,186,116,.12)}
+.cert{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;margin-top:12px;padding:16px 18px;border:1px solid rgba(78,215,232,.3);background:linear-gradient(120deg,rgba(14,54,78,.55),rgba(10,26,44,.62));border-radius:3px;overflow:hidden}
+.cert::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--cyan),rgba(78,215,232,.15))}
+.cert .wm{position:absolute;right:14px;bottom:-6px;font-family:var(--display);font-size:64px;font-weight:800;line-height:1;color:rgba(78,215,232,.09)}
+.cert-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.cert .k{font-size:14px;color:var(--cyan);letter-spacing:1px}
+.cert b{display:block;margin:10px 0 12px;font-size:20px;line-height:1.5;color:#eaf6ff;position:relative;z-index:1}
+.cert .foot{padding-top:9px;border-top:1px dashed rgba(78,215,232,.24);font-size:14px;color:var(--dim2);letter-spacing:.5px;position:relative;z-index:1}
+.reg-head{display:flex;justify-content:space-between;margin-top:16px;padding:0 2px 8px;border-bottom:1px solid rgba(76,156,240,.24);font-size:14px;color:var(--dim2);letter-spacing:1px}
+.reg-row{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:0 16px;border-left:2px solid #4c9cf0;background:linear-gradient(90deg,rgba(18,50,88,.55),rgba(8,22,38,.34));font-size:17px;color:#e6f1ff}
+.reg-row > span{display:flex;align-items:center;gap:10px}
+.reg-row > span::before{content:"";width:7px;height:7px;border-radius:50%;background:#4c9cf0;box-shadow:0 0 10px rgba(76,156,240,.8)}
+.reg-row em{font-style:normal;font-size:14px;color:var(--cyan);white-space:nowrap;border:1px solid rgba(78,215,232,.4);border-radius:2px;padding:2px 8px;background:rgba(78,215,232,.07)}
+.ipnote{margin-top:12px;padding:14px 16px;border:1px solid rgba(76,156,240,.26);background:linear-gradient(120deg,rgba(16,44,78,.5),rgba(7,20,36,.5));font-size:14.5px;line-height:1.7;color:var(--dim)}
+.ipnote b{display:block;font-size:15px;color:#7fc6ff;margin-bottom:4px;letter-spacing:.5px}
+.pat-item{margin-top:12px;padding-left:12px;border-left:2px solid rgba(227,186,116,.55)}
+.pat-item .k{font-size:14px;letter-spacing:1px;color:var(--gold)}
+.pat-item .t{margin-top:5px;font-size:15px;line-height:1.7;color:#e4edf9}
+
+/* ---------- 第15页 一点思考 ---------- */
+.trend{display:flex;align-items:center;gap:14px;margin-top:16px;font-size:14px;letter-spacing:2px;color:#e8c98f}
+.trend::before{content:"";width:6px;height:6px;flex:0 0 auto;background:var(--gold);transform:rotate(45deg)}
+.trend b{color:var(--gold);font-weight:700;letter-spacing:2px}
+.trend i{position:relative;flex:1;height:1px;background:linear-gradient(90deg,rgba(227,186,116,.6),rgba(227,186,116,.05))}
+.trend i::after{content:"";position:absolute;right:0;top:-3px;border-left:8px solid rgba(227,186,116,.6);border-top:4px solid transparent;border-bottom:4px solid transparent}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end;height:365px;margin-top:12px}
+.step{position:relative;display:flex;flex-direction:column;padding:20px 22px;border:1px solid var(--line);border-top-width:3px;border-radius:4px;overflow:hidden;background:var(--panel)}
+.step.s1{height:305px;border-top-color:#4c9cf0;background:linear-gradient(165deg,rgba(18,48,84,.9),rgba(7,18,34,.92))}
+.step.s2{height:335px;border-top-color:var(--cyan);background:linear-gradient(165deg,rgba(14,62,84,.9),rgba(7,20,36,.92))}
+.step.s3{height:365px;border-top-color:var(--gold);background:linear-gradient(165deg,rgba(72,54,24,.86),rgba(9,20,36,.94) 64%);box-shadow:0 0 40px rgba(227,186,116,.13)}
+.step .no{font-family:var(--display);font-size:44px;font-weight:800;line-height:1;letter-spacing:-1px;color:rgba(120,190,255,.32)}
+.step.s1 .no{color:rgba(76,156,240,.5)}
+.step.s2 .no{color:rgba(78,215,232,.5)}
+.step.s3 .no{color:rgba(227,186,116,.6)}
+.step h3{margin:12px 0 0;font-size:22px;line-height:1.4;letter-spacing:.5px}
+.step.s3 h3{color:#ffe3ac}
+.step p{margin:12px 0 0;font-size:14.5px;line-height:1.9;color:var(--dim);text-align:justify}
+.step .wm{position:absolute;right:6px;bottom:-26px;font-family:var(--display);font-size:120px;font-weight:800;line-height:1;color:rgba(90,170,255,.05);pointer-events:none}
+.step.s3 .wm{color:rgba(227,186,116,.06)}
+.think-band{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px 18px;border-left:3px solid var(--gold);background:linear-gradient(90deg,rgba(70,52,20,.22),transparent 82%);font-size:15px;line-height:1.7;color:#f0dcb4}
+.think-band b{color:var(--gold);white-space:nowrap}
+
+/* ---------- 第16页 结尾 ---------- */
+.end{background:#03070f url(assets/bg-cover.png) center/cover no-repeat}
+.end::before{background:linear-gradient(180deg,rgba(2,7,16,.82),rgba(2,7,16,.9) 60%,rgba(2,7,16,.94)),radial-gradient(70% 70% at 50% 45%,rgba(20,70,130,.22),transparent 70%)}
+.end::after{background:radial-gradient(78% 65% at 50% 48%,transparent 45%,rgba(2,6,14,.6) 100%)}
+.end-brand{position:absolute;top:36px;right:56px;z-index:3}
+.end-brand img{width:126px}
+.end-body{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 80px}
+.end-kicker{font-size:14px;letter-spacing:5px;color:var(--cyan)}
+.end h1{margin:22px 0 0;font-size:50px;line-height:1.32;font-weight:800;letter-spacing:4px;
+  background:linear-gradient(180deg,#ffffff 15%,#d8e9ff 62%,#8cc3ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.end-line{width:250px;height:1px;margin:28px 0;background:linear-gradient(90deg,transparent,rgba(96,170,255,.7),transparent)}
+.end-org{font-size:15px;letter-spacing:3px;color:var(--dim)}
+.end-year{position:absolute;right:58px;bottom:34px;z-index:1;font-family:var(--display);font-size:112px;font-weight:800;line-height:1;letter-spacing:-4px;color:rgba(90,170,255,.06)}
+
+/* ---------- 打印 ---------- */
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;background:#050e1e}
+  #viewport{position:static;display:block}
+  .stage{width:1280px;height:auto;transform:none!important}
+  .slide{position:relative;opacity:1;visibility:visible;transform:none;page-break-after:always;width:1280px;height:720px}
+  .slide:last-child{page-break-after:auto}
+  #progress,.nav,#hint,.lightbox{display:none}
+}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+</style>
+</head>
+<body>
+<div id="progress" style="width: 50%;"></div>
+<div id="viewport">
+  <div class="stage" id="stage" style="transform: scale(0.629687);">
+
+    <!-- ============ 01 封面 ============ -->
+    <section class="slide cover">
+      <div class="cover-ring r1"></div>
+      <div class="cover-ring r2"></div>
+      <div class="cover-ring r3"></div>
+      <div class="cover-year">2026</div>
+      <div class="brand cover-brand">
+        <img src="assets/logo-brand.png?v=3" alt="中经社">
+      </div>
+      <div class="cover-body">
+        <div class="cover-org"><i></i>数智创新中心</div>
+        <div class="cover-title-wrap">
+          <span class="cover-bar"></span>
+          <h1>数智研创团队工作汇报</h1>
+        </div>
+        <p class="cover-sub">以可复制的 <b>AI</b> 能力，把项目做成资产、把交付做成经营</p>
+        <div class="cover-meta"><span>汇报日期</span><b>2026 年 12 月 9 日</b></div>
+      </div>
+    </section>
+
+    <!-- ============ 02 目录 ============ -->
+    <section class="slide">
+      <div class="ghost">2026</div>
+      <header class="head">
+        <div class="head-left">
+          <div class="sec"><div class="sec-word">目录</div></div>
+          <div class="head-text"><h2>汇报纲要</h2></div>
+        </div>
+        <div class="brand">
+          <img src="assets/logo-brand.png?v=3" alt="中经社">
+        </div>
+      </header>
+      <div class="head-rule"></div>
+
+      <div class="toc">
+        <div class="toc-item">
+          <div class="toc-num">01</div>
+          <div class="toc-txt">
+            <h3>半年答卷：守住、打出、拓开、沉下</h3>
+            <p class="sub">市场开拓与落地</p>
+          </div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-num">02</div>
+          <div class="toc-txt">
+            <h3>标杆战绩 · 丰速办</h3>
+            <p class="sub">1300+ 事项与多主体识别精度达标</p>
+          </div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-num">03</div>
+          <div class="toc-txt">
+            <h3>多点战果矩阵</h3>
+            <p class="sub">广州 / 盐池 / 福建 / 深圳 / 青岛……</p>
+          </div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-num">04</div>
+          <div class="toc-txt">
+            <h3>产品能力建设</h3>
+            <p class="sub">产品 · 算法 · 技术底座</p>
+          </div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-num">05</div>
+          <div class="toc-txt">
+            <h3>知识产权</h3>
+            <p class="sub">专利 · 备案 · 软著</p>
+          </div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-num">06</div>
+          <div class="toc-txt">
+            <h3>一点思考</h3>
+          </div>
+        </div>
+      </div>
+
+      <footer class="ft">
+        <span>数智创新中心 · 数智研创团队</span>
+        <span class="pg"><b>02</b><i>/</i>16</span>
+      </footer>
+    </section>
+
+    <!-- ============ 03 半年答卷 ============ -->
+    <section class="slide">
+      <div class="ghost">01</div>
+      <header class="head">
+        <div class="head-left">
+          <div class="sec"><div class="sec-num">01</div><div class="sec-name">半年答卷</div></div>
+          <div class="head-text"><h2>守住、打出、拓开、沉下</h2></div>
+        </div>
+        <div class="brand">
+          <img src="assets/logo-brand.png?v=3" alt="中经社">
+        </div>
+      </header>
+      <div class="head-rule"></div>
+
+      <div class="grid4">
+        <article class="kcard" style="--ac:#4ed7e8;--ac-soft:rgba(78,215,232,.12)">
+          <div class="kwm">守</div>
+          <div class="kc-head">
+            <div class="seal">守</div>
+            <h3>两个交付全部按期</h3>
+          </div>
+          <div class="kc-stats">
+            <div class="s"><div class="n hl">2<i>条</i></div><div class="l">时间线</div></div>
+            <div class="s"><div class="n">09.23</div><div class="l">广州交付节点</div></div>
+            <div class="s"><div class="n">10.22</div><div class="l">通过专家评审</div></div>
+          </div>
+          <ul class="kl">
+            <li>广州 25 年年度交付按 <b>9 月 23 日</b>全面交付节点顺利收尾</li>
+            <li>26 年 AI 大脑项目年内完成招标</li>
+            <li>27 年一体化平台方案于 <b>10 月 22 日</b>通过外部专家评审</li>
+          </ul>
+        </article>
+
+        <article class="kcard" style="--ac:#4c9cf0;--ac-soft:rgba(76,156,240,.12)">
+          <div class="kwm">拓</div>
+          <div class="kc-head">
+            <div class="seal">拓</div>
+            <h3>产品能力在两地省网环境上线</h3>
+          </div>
+          <div class="kc-stats">
+            <div class="s"><div class="n hl">69%→91%</div><div class="l">福建问答</div></div>
+            <div class="s"><div class="n gold">35<i>天</i></div><div class="l">盐池惠企直通平台</div></div>
+          </div>
+          <ul class="kl">
+            <li>福建“高效办成一件事”智能导办 <b>10 月 20 日</b>上线试用版，69 项问答已接入<b>福建省政府网门户</b>，智能问答准确率由 <b>69% 提升至 91%</b></li>
+            <li>宁夏盐池县惠企直通平台 <b>9 月 11 日</b>成功中标，<b>35 天</b>跑通申报业务闭环</li>
+            <li>青岛政务导办智能体 8 月完成搭建上线，事项匹配准确率由 <b>67% 提升至 87%</b></li>
+          </ul>
+        </article>
+
+        <article class="kcard" style="--ac:#e3ba74;--ac-soft:rgba(227,186,116,.12)">
+          <div class="kwm">打</div>
+          <div class="kc-head">
+            <div class="seal">打</div>
+            <h3>从 0 到 1，建成丰速办并成功上线</h3>
+          </div>
+          <div class="kc-stats">
+            <div class="s"><div class="n">1<i>个</i></div><div class="l">政务智审标杆项目</div></div>
+            <div class="s"><div class="n">8<i>大</i></div><div class="l">应用服务</div></div>
+            <div class="s"><div class="n gold">11.30</div><div class="l">顺利上线</div></div>
+          </div>
+          <ul class="kl">
+            <li>丰速办智能预填、智能预审、自助办理、帮办代办<b>全流程跑通</b></li>
+            <li>多主体材料识别精度全面达标 <b>95% 以上</b></li>
+          </ul>
+        </article>
+
+        <article class="kcard" style="--ac:#7fa9d8;--ac-soft:rgba(127,169,216,.12)">
+          <div class="kwm">沉</div>
+          <div class="kc-head">
+            <div class="seal">沉</div>
+            <h3>留下组织可复用的产品与技术资产</h3>
+          </div>
+          <div class="kc-stats">
+            <div class="s"><div class="n">3<i>款</i></div><div class="l">产品备案</div></div>
+            <div class="s"><div class="n">3<i>项</i></div><div class="l">专利提交</div></div>
+            <div class="s"><div class="n">2<i>款</i></div><div class="l">软著进审</div></div>
+          </div>
+          <ul class="kl">
+            <li>政务导办 AI、政策快享 AI、政务智审 AI <b>三款产品</b>通过北京网信办备案</li>
+            <li>《一种基于文档内部代数恒等关系的抽取结果错误定位与定向重抽方法》等 <b>3 篇</b>技术发明专利交底书提交</li>
+            <li><b>2 项软件著作权</b>进入审查，沉淀 <b>8 大智能体能力</b></li>
+          </ul>
+        </article>
+      </div>
+
+      <footer class="ft">
+        <span>数智创新中心 · 数智研创团队</span>
+        <span class="pg"><b>03</b><i>/</i>16</span>
+      </footer>
+    </section>
+
+    <!-- ============ 04 单轴时间线 ============ -->
+    <section class="slide s4">
+      <div class="ghost">02</div>
+      <header class="head">
+        <div class="head-left">
+          <div class="sec"><div class="sec-num">02</div><div class="sec-name">标杆建设</div></div>
+          <div class="head-text"><h2>从 0 到 1，建成<em>丰速办</em></h2></div>
+        </div>
+        <div class="brand">
+          <img src="assets/logo-brand.png?v=3" alt="中经社">
+        </div>
+      </header>
+      <div class="head-rule"></div>
+
+      <div class="phase-row">
+        <div class="pband" style="--pc:#4ed7e8">
+          <div class="pn">阶段 01</div>
+          <h3>调研立项</h3>
+        </div>
+        <div class="pband" style="--pc:#4c9cf0">
+          <div class="pn">阶段 02</div>
+          <h3>建设攻坚</h3>
+        </div>
+        <div class="pband" style="--pc:#e3ba74">
+          <div class="pn">阶段 03</div>
+          <h3>上线交付</h3>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-line"></div>
+        <div class="tl-grid">
+          <div class="node">
+            <div class="tag"></div>
+            <div class="date">2–5月</div>
+            <div class="dot"><i></i></div>
+            <div class="desc">2月规划智慧帮办系统，同步丰台政数局开展技术厂商调研</div>
+          </div>
+          <div class="node key">
+            <div class="tag"><span>关键节点</span></div>
+            <div class="date">6月10日</div>
+            <div class="dot"><i></i></div>
+            <div class="desc">中经社方案汇报，获用户充分认可</div>
+          </div>
+          <div class="node">
+            <div class="tag"></div>
+            <div class="date">6月中旬</div>
+            <div class="dot"><i></i></div>
+            <div class="desc">启动需求调研分析与事项梳理</div>
+          </div>
+          <div class="node">
+            <div class="tag"></div>
+            <div class="date">7月16日</div>
+            <div class="dot"><i></i></div>
+            <div class="desc">阶段工作汇报</div>
+          </div>
+          <div class="node">
+            <div class="tag"></div>
+            <div class="date">8月7日</div>
+            <div class="dot"><i></i></div>
+            <div class="desc">推出内测版 1.0</div>
+          </div>
+          <div class="node key">
+            <div class="tag"><span>关键节点</span></div>
+            <div class="date">9月11日</div>
+            <div class="dot"><i></i></div>
+            <div class="desc">阶段建设成效演示，政数局高度认可</div>
+          </div>
+          <div class="node">
+            <div class="tag"></div>
+            <div class="date">10月14日</div>
+            <div class="dot"><i></i></div>
+            <div class="desc">完成原计划内容建设（算力未到位）</div>
+          </div>
+          <div class="node key final">
+            <div class="tag"><span>重中之重</span></div>
+            <div class="date">11月30日</div>
+            <div class="dot"><i></i></div>
+            <div class="desc">正式上线</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-wrap">
+        <div class="ps">
+          <div class="no">01</div>
+          <p>厂商调研 · 方案汇报获认可</p>
+        </div>
+        <div class="ps">
+          <div class="no">02</div>
+          <p>需求梳理 · 阶段汇报 · 内测版 1.0 · 成效演示获高度认可 · 完成建设</p>
+        </div>
+        <div class="ps final">
+          <div class="no">03</div>
+          <p>11月30日 正式上线</p>
+        </div>
+      </div>
+
+      <footer class="ft">
+        <span>数智创新中心 · 数智研创团队</span>
+        <span class="pg"><b>04</b><i>/</i>16</span>
+      </footer>
+    </section>
+
+    <!-- ============ 05 丰速办：能力与架构 ============ -->
+    <section class="slide">
+      <div class="ghost">02</div>
+      <header class="head">
+        <div class="head-left">
+          <div class="sec"><div class="sec-num">02</div><div class="sec-name">丰速办</div></div>
+          <div class="head-text"><h2 class="long">具备自主感知与决策能力的智慧政务智能体集群</h2></div>
+        </div>
+        <div class="brand">
+          <img src="assets/logo-brand.png?v=3" alt="中经社">
+        </div>
+      </header>
+      <div class="head-rule"></div>
+
+      <div class="scene">
+        <div class="text-panel">
+          <p class="quote">“移动窗口 · <b>智办随行</b>”</p>
+          <p>依托智能预填、智能预审等系列政务智能体，打造具备<b>自主感知、主动决策、自动执行</b>能力的智能体集群，初步搭建智慧丰台AI能力基座。</p>
+          <p>结合用户画像与历史标签，主动预判办事需求，利用证照识别智能体实现字段智能预填，由智能体秒级校验材料，将问题前置发现，避免群众反复跑腿。服务过程中<b>丰小政7×24小时在线</b>，随时响应问办件、进度查询等场景需求。对于区级<b>1300余项事项</b>，智能体可一键发起帮代办，远程协同专家进行视频共享，实现窗口前移。重点企业还能通过绿色通道直达诉求。整个流程从智能身份识别、智能预填、智能预审到办结推送，全程透明，待办全屏展示，进度同步推送，真正实现<b>精准、高效、主动</b>的智能政务服务。</p>
+          <div class="tags"><span>自主感知</span><span>主动决策</span><span>自动执行</span></div>
+          <div class="flow">
+            <b>智能身份识别</b><b>智能预填</b><b>智能预审</b><b>办结推送</b>
+          </div>
+        </div>
+
+        <div class="arch-wrap">
+          <div class="arch-cap">智慧丰台AI大基座总体架构<span>点击查看大图</span></div>
+          <div class="arch-frame" id="archFrame">
+            <img src="assets/arch.png" alt="智慧丰台AI大基座总体架构">
+            <div class="zoom-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15 15l5 5M10.5 7.5v6M7.5 10.5h6"></path></svg>
+              点击放大
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="ft">
+        <span>数智创新中心 · 数智研创团队</span>
+        <span class="pg"><b>05</b><i>/</i>16</span>
+      </footer>
+    </section>
+
+    <!-- ============ 06 三线并进 ============ -->
+    <section class="slide">
+      <div class="ghost">02</div>
+      <header class="head">
+        <div class="head-left">
+          <div class="sec"><div class="sec-num">02</div><div class="sec-name">三线并进</div></div>
+          <div class="head-text"><h2>事项梳理、算法技能、应用研发<em>三线并进</em></h2></div>
+        </div>
+        <div class="brand">
+          <img src="assets/logo-brand.png?v=3" alt="中经社">
+        </div>
+      </header>
+      <div class="head-rule"></div>
+
+      <div class="tri">
+        <article class="big" style="--ac:#4ed7e8">
+          <div class="big-wm">01</div>
+          <div class="big-hd"><span class="no">01</span><h3>事项梳理</h3></div>
+          <div class="big-stats">
+            <div><div class="n c1">1300<em>+</em></div><div class="l">审核点</div></div>
+            <div><div class="n c3">95<em>+</em></div><div class="l">种情形 · 9 个事项</div></div>
+          </div>
+          <div class="details">
+            <div class="dgroup">企业变更及分支机构</div>
+            <div class="dline">公司变更：<b class="n1">15</b>种情形 · <b class="n2">60</b>余项材料 · <b class="n3">300+</b>审核点</div>
+            <div class="dline">个人独资变更：<b class="n1">8</b>种情形 · <b class="n2">29</b>份材料 · <b class="n3">150+</b>审核点</div>
+            <div class="dline">合伙企业变更：<b class="n1">18</b>种情形 · <b class="n2">10</b>份材料 · <b class="n3">200+</b>审核点</div>
+            <div class="dline">分支机构变更：<b class="n1">6</b>类核心情形 · <b class="n3">120+</b>审核点</div>
+            <div class="dgroup">企业注销 · 4 类</div>
+            <div class="dline">公司 / 个人独资 / 合伙企业 / 非企业法人 · 简易注销 / 普通程序注销：<b class="n2">30</b>份材料 · <b class="n3">近400</b>项审核点</div>
+            <div class="dgroup">特殊事项 · 2 类</div>
+            <div class="dline">增减补换照：各类变更中<b class="n1">1</b>种专项 · <b class="n3">56</b>项审核点</div>
+            <div class="dline">集体所有制：<b class="n1">11</b>种情形 · <b class="n2">11</b>份材料 · <b class="n3">120+</b>审核点</div>
+          </div>
+        </article>
+
+        <article class="big" style="--ac:#4c9cf0">
+          <div class="big-wm">02</div>
+          <div class="big-hd"><span class="no">02</span><h3>算法技能</h3></div>
+          <div class="big-stats">
+            <div><div class="n c1">8<em>项</em></div><div class="l">技能能力</div></div>
+            <div><div class="n c3">95<em>%</em></div><div class="l">识别率</div></div>
+          </div>
+          <ul class="blist">
+            <li>可视化审核工具标注审核要点，问题前置</li>
+            <li>单件预审 <b>1分23秒</b>，160页耗时降至 <b>600秒</b></li>
+            <li>多主体材料识别精度全面达标 <b>95%以上</b></li>
+          </ul>
+          <div class="mini">
+            <div class="mini-hd"><i></i>总体架构</div>
+            <div class="mini-band app">
+              <div class="mini-label">核心应用</div>
+              <div class="mini-chips"><span>预审事项</span><span>公司注销登记注册</span><span>公司变更登记注册</span><span>市场主体备案事项</span><span>道路货物运输年审</span></div>
+            </div>
+            <div class="mini-band">
+              <div class="mini-label">交互 / 数据层</div>
+              <div class="mini-chips"><span>多模态输入</span><span>预审结果可视化</span><span>个人 / 企业画像</span></div>
+            </div>
+            <div class="mini-band">
+              <div class="mini-label">智能体编排层</div>
+              <div class="mini-chips"><span>任务分解智能体</span><span>路径规划智能体</span><span>多智能体协同</span><span>记忆管理</span></div>
+            </div>
+            <div class="mini-band">
+              <div class="mini-label">技能功能</div>
+              <div class="mini-chips"><span>材料审核技能</span><span>版面分析技能</span><span>合规校验技能</span><span>多源融合校验技能</span><span>规则推理技能</span><span>异常检测技能</span><span>实体提取技能</span><span>数据核验技能</span></div>
+            </div>
+            <div class="mini-band infra">
+              <div class="mini-label">基础设施</div>
+              <div class="mini-chips"><span>文件存储</span><span>算力底座</span><span>安全合规</span><span>日志审计</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="big" style="--ac:#e3ba74">
+          <div class="big-wm">03</div>
+          <div class="big-hd"><span class="no">03</span><h3>应用研发</h3></div>
+          <div class="big-stats">
+            <div><div class="n c3">8<em>大</em></div><div class="l">核心应用</div></div>
+            <div><div class="n sm">持续迭代</div><div class="l">产品建设节奏</div></div>
+          </div>
+          <div class="app-shot"><img src="assets/app-fengsuban.png" alt="丰速办智能政务服务助手"></div>
+          <div class="app-cap"><b>丰速办 · 智能政务服务助手</b><span>移动端应用界面</span></div>
+        </article>
+      </div>
+
+      <footer class="ft">
+        <span>数智创新中心 · 数智研创团队</span>
+        <span class="pg"><b>06</b><i>/</i>16</span>
+      </footer>
+    </section>
+
+    <!-- ============ 07 丰速办界面 ============ -->
+    <section class="slide">
+      <div class="ghost">02</div>
+      <header class="head">
+        <div class="head-left">
+          <div class="sec"><div class="sec-num">02</div><div class="sec-name">丰速办</div></div>
+          <div class="head-text"><h2>丰速办：您的<em>智慧政务数智助手</em></h2></div>
+        </div>
+        <div class="brand"><img src="assets/logo-brand.png?v=3" alt="中经社"></div>
+      </header>
+      <div class="head-rule"></div>
+
+      <div class="p7">
+        <div class="shot-frame">
+          <div class="shot-bar"><i></i><i></i><i></i><span>丰速办 · 智能政务服务助手</span><b class="live">演示视频</b></div>
+          <div class="vid-wrap" id="vidWrap">
+            <video id="demoVideo" preload="metadata" playsinline="" poster="assets/fengsuban-ui.png">
+              <source src="assets/fengsuban-demo-web.mp4" type="video/mp4">
+            </video>
+            <button class="play-btn" id="playBtn" type="button" aria-label="播放丰速办演示视频">
+              <span class="play-ico"></span>
+              <span class="play-txt">点击播放演示</span>
+            </button>
+          </div>
+        </div>
+        <div class="p7-chips">
+          <span>移动窗口 · 智办随行</span><span>智能预填</span><span>智能预审</span><span>帮办代办</span><span>7×24 小时在线</span>
+        </div>
+      </div>
+
+      <footer class="ft">
+        <span>数智创新中心 · 数智研创团队</span>
+        <span class="pg"><b>07</b><i>/</i>16</span>
+      </footer>
+    </section>
+
+    <!-- ============ 08 广州政数局系列项目 ============ -->
+    <section class="slide active">
+      <div class="ghost">03</div>
+      <header class="head">
+        <div class="head-left">
+          <div class="sec"><div class="sec-num">03</div><div class="sec-name">多点战果</div></div>
+          <div class="head-text"><h2>广州政数局<em>系列项目</em></h2></div>
+        </div>
+        <div class="brand"><img src="assets/logo-brand.png?v=3" alt="中经社"></div>
+      </header>
+      <div class="head-rule"></div>
+
+      <div class="gy">
+        <article class="gy-row r25">
+          <div class="yw"><div class="y">25</div><div class="yl"><h3>交付</h3><span class="role">技术经理角色</span></div></div>
+          <ul>
+            <li>攻坚信创与基础设施卡点，打通资源供给通道，筑牢项目底层保障</li>
+            <li>闭环 2025 年度试点项目建设，打通跨厂商对接堵点，实现按期合规高质量交付</li>
+            <li>推进 2025 年项目收尾交付，保障按期试运行</li>
+          </ul>
+        </article>
+
+        <article class="gy-row r26">
+          <div class="yw"><div class="y">26</div><div class="yl"><h3>规划与建设</h3><span class="role">协同作战</span></div></div>
+          <ul>
+            <li>推进项目评审和采购，完成项目方案合稿、评审材料审核和汇报材料编制，协助完成立项评审</li>
+            <li>编写采购需求调查文件的技术部分，并参与外采评标，推动投标工作</li>
+            <li>参与数据编织中心建设方案规划</li>
+            <li>打通历史办件及附件获取流程，为数据编织中心提供实际业务数据</li>
+            <li>协调解决接口开通和数据返回问题，完成历史办件查询及附件下载功能开发</li>
+          </ul>
+        </article>
+
+        <article class="gy-row r27">
+          <div class="yw"><div class="y">27</div><div class="yl"><h3>规划与立项</h3><span class="role">协同作战</span></div></div>
+          <ul>
+            <li>立项方案编制：梳理一体化运营管理应用的具体业务需求和数据来源，完成立项方案具体内容编写</li>
+            <li>推动完成外部专家评审：梳理整体结构、建设重点和汇报逻辑，完成多轮方案修改和专家评审汇报材料编制</li>
+            <li>个人可信数据空间建设规划：调研国内外相关案例，制作交互原型并向客户汇报</li>
+          </ul>
+        </article>
+      </div>
+
+      <footer class="ft">
+        <span>数智创新中心 · 数智研创团队</span>
+        <span class="pg"><b>08</b><i>/</i>16</span>
+      </footer>
+    </section>
+
+    <!-- ============ 09 福建 / 盐池 ============ -->
+    <section class="slide">
+      <div class="ghost">03</div>
+      <header class="head">
+        <div class="head-left">
+          <div class="sec"><div class="sec-num">03</div><div class="sec-name">多点战果</div></div>
+          <div class="head-text"><h2 class="long">产品落地：福建政务导办 &amp; 宁夏盐池惠企平台</h2></div>
+        </div>
+        <div class="brand"><img src="assets/logo-brand.png?v=3" alt="中经社"></div>
+      </header>
+      <div class="head-rule"></div>
+
+      <div class="duo">
+        <article class="panel">
+          <div class="panel-hd">
+            <div><h3>福建 · 政务导办智能体</h3><p>智能问答 + 事项精准匹配</p></div>
+            <div class="stat"><div class="k">答复准确率</div><div class="v">69% → 91%</div></div>
+          </div>
+          <p class="panel-desc">面向福建政务服务场景，构建政策问答与事项导办智能体，实现自然语言问办件。支持 69 项“高效办成一件事”事项在不同行政区域下的事项识别、意图判断、地区匹配和多轮对话。</p>
+          <div class="panel-shot"><img src="assets/p9-fujian.png" alt="福建政务导办智能体界面"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-hd">
+            <div><h3>盐池 · 惠企直通平台</h3><p>政策直达 + 企业服务闭环</p></div>
+            <div class="stat"><div class="k">里程碑</div><div class="v sm">宁夏全区培训班演示</div></div>
+          </div>
+          <p class="panel-desc">面向盐池企业的惠企服务平台，实现政策精准推送与诉求直达，9 月 11 日中标，目前已完成建设，待收款。</p>
+          <div class="panel-shot"><img src="assets/p9-yanchi.png" alt="盐池惠企直通平台界面"></div>
+        </article>
+      </div>
+
+      <footer class="ft">
+        <span>数智创新中心 · 数智研创团队</span>
+        <span class="pg"><b>09</b><i>/</i>16</span>
+      </footer>
+    </section>
+
+    <!-- ============ 10 市场推广 ============ -->
+    <section class="slide">
+      <div class="ghost">03</div>
+      <header class="head">
+        <div class="head-left">
+          <div class="sec"><div class="sec-num">03</div><div class="sec-name">多点战果</div></div>
+          <div class="head-text"><h2 class="long">市场推广和跨区域需求洞察<em>多地同步推进</em></h2></div>
+        </div>
+        <div class="brand"><img src="assets/logo-brand.png?v=3" alt="中经社"></div>
+      </header>
+      <div class="head-rule"></div>
+
+      <div class="mkt">
+        <div class="mkt-l">
+          <article class="feat lead">
+            <div class="no">01</div>
+            <h3>深圳政数局 · 2027 年 AI 原生数字政府建设规划</h3>
+            <p>编制深圳“人工智能 + 政务”规划设计方案并进行汇报，技术架构和路径获政数局认可。成功进入 2027 年方案编制专班，开展 AI 原生及本体论等前沿技术资料调研。</p>
+          </article>
+          <article class="feat second">
+            <div class="no">02</div>
+            <h3>教育部 · 政务服务政务导办平台</h3>
+            <p>协同政务运营中心编制教育部政务服务平台智能化升级建设方案，建立智能化办事导引体系，实现从人找事项到 AI 主动导办的转变。</p>
+          </article>
+        </div>
+
+        <div class="mkt-r">
+          <div class="mrow"><div><h4>乌兰察布市行政审批局 · 大模型智能问答应用</h4><p>协同事业部编制《智慧云平台赋能审管联动及“一件事”建设项目可行性研究报告》，负责大模型智能问答应用部分。</p></div></div>
+          <div class="mrow"><div><h4>青岛市行政审批局 · 政务导办智能体</h4><p>协同事业部拓展青岛审批局，量身定制演示系统，基于客户方语料聚焦口语化表达场景、事项匹配及多轮对话等能力，交互体验显著提升。</p></div></div>
+          <div class="mrow"><div><h4>贵州省信息中心 · 智能体超市入驻</h4><p>政务导办、政策快享两个智能体顺利入驻超市。</p></div></div>
+          <div class="mrow"><div><h4>湖南省永州市数据局 · 运营问数智能体</h4><p>运营问数演示系统整体规划及前后台原型设计，包含工作台、预警监测、调度决策、智能报告等。</p></div></div>
+          <div class="mrow"><div><h4>鸡西市审批局 · 政策快享智能体推介</h4><p>惠企政策直达快享专属解决方案编制、费用测算、客户演示接待等。</p></div></div>
+          <div class="mrow"><div><h4>河南 · 漳州 · 江苏江阴 · 黑龙江鸡西 · 福州 · 天津……</h4><p>协同政务运营中心、事业部、分公司进行产品介绍、系统演示、原型设计、方案编制等各项工作。</p></div></div>
+        </div>
+      </div>
+
+      <footer class="ft">
+        <span>数智创新中心 · 数智研创团队</span>
+        <span class="pg"><b>10</b><i>/</i>16</span>
+      </footer>
+    </section>
+
+    <!-- ============ 11 习语问答 / 财经skills ============ -->
+    <section class="slide">
+      <div class="ghost">04</div>
+      <header class="head">
+        <div class="head-left">
+          <div class="sec"><div class="sec-num">04</div><div class="sec-name">产品能力</div></div>
+          <div class="head-text"><h2>产品<em>数智化能力建设</em></h2></div>
+        </div>
+        <div class="brand"><img src="assets/logo-brand.png?v=3" alt="中经社"></div>
+      </header>
+      <div class="head-rule"></div>
+
+      <div class="duo">
+        <article class="panel">
+          <div class="panel-hd">
+            <div><h3>习语问答</h3><p>语义检索 + 引用溯源 + 智能问答</p></div>
+            <div class="stat"><div class="k">答复准确率</div><div class="v">90+%</div></div>
+          </div>
+          <p class="panel-desc">面向总书记语录精准检索需求，依托主题标签和语义检索，从海量信息中快速定位目标内容，基于引用溯源保障问答结果可信可验。</p>
+          <div class="panel-shot"><img src="assets/p11-xiyu.png" alt="习语问答界面"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-hd">
+            <div><h3>财经技能</h3><p>信息检索＋风险分析＋智能问答＋智能推荐＋结构化分析</p></div>
+            <div class="stat"><div class="k">里程碑</div><div class="v sm">新华财经终端上线</div></div>
+          </div>
+          <p class="panel-desc">面向金融信息服务、企业经营分析与智能决策需求，打造多场景智能体，覆盖行情查询、风险监控、政策解读、企业问答、热门资讯、商机推荐、企业尽调。</p>
+          <div class="panel-shot"><img src="assets/p11-skills.png" alt="财经技能界面"></div>
+        </article>
+      </div>
+
+      <footer class="ft">
+        <span>数智创新中心 · 数智研创团队</span>
+        <span class="pg"><b>11</b><i>/</i>16</span>
+      </footer>
+    </section>
+
+    <!-- ============ 12 新华财经 · 海外研报 ============ -->
+    <section class="slide">
+      <div class="ghost">04</div>
+      <header class="head">
+        <div class="head-left">
+          <div class="sec"><div class="sec-num">04</div><div class="sec-name">产品能力</div></div>
+          <div class="head-text"><h2>新华财经 · <em>海外研报</em></h2></div>
+        </div>
+        <div class="brand"><img src="assets/logo-brand.png?v=3" alt="中经社"></div>
+      </header>
+      <div class="head-rule"></div>
+
+      <div class="p12-head">
+        <div class="lead">主题标签 + 结构化摘要 + 相似检索 + <b>版式翻译</b></div>
+        <div class="p12-kpis">
+          <div class="p12-kpi"><div class="v">多家银行</div><div class="k">客户签约</div></div>
+          <div class="p12-kpi"><div class="v">数百万</div><div class="k">合同金额</div></div>
+        </div>
+      </div>
+      <p class="p12-desc">基于新华研报、头部投行及权威机构报告等多元化研报资源，自研结构化摘要提取算法，精准提取事实依据、结构化摘要、主题标签等核心内容；研发观点相似度匹配模型，实现相似观点检索，支持中外研报相似观点对照；技术攻关解决外文研报“带版式翻译”的技术难题，实现图、表、公式等元素精准提取，翻译并保留原有版式，保障海外研报跨语言阅读的准确性。</p>
+
+      <div class="stack">
+        <figure class="s1"><img src="assets/p12-a.png" alt="海外研报结构化摘要"></figure>
+        <figure class="s2"><img src="assets/p12-b.png" alt="海外研报检索列表"></figure>
+        <figure class="s3"><img src="assets/p12-c.png" alt="新华每日银行同业动态"></figure>
+        <figure class="s4"><img src="assets/p12-d.png" alt="研报版式翻译"></figure>
+      </div>
+
+      <footer class="ft">
+        <span>数智创新中心 · 数智研创团队</span>
+        <span class="pg"><b>12</b><i>/</i>16</span>
+      </footer>
+    </section>
+
+    <!-- ============ 13 四层技术能力体系 ============ -->
+    <section class="slide">
+      <div class="ghost">04</div>
+      <header class="head">
+        <div class="head-left">
+          <div class="sec"><div class="sec-num">04</div><div class="sec-name">技术底座</div></div>
+          <div class="head-text"><h2>四层<em>技术能力体系</em></h2></div>
+        </div>
+        <div class="brand"><img src="assets/logo-brand.png?v=3" alt="中经社"></div>
+      </header>
+      <div class="head-rule"></div>
+
+      <div class="arch">
+        <div class="al l1">
+          <div class="al-label"><span class="n">01</span><b>智能体能力</b><em>8大智能体 · 场景服务</em></div>
+          <div class="tiles"><span class="tile">政务导办</span><span class="tile">政策快享</span><span class="tile">政务智审</span><span class="tile">基层治理</span><span class="tile">政照鉴</span><span class="tile">运营问数</span><span class="tile">习语问答</span><span class="tile">边聊边办</span></div>
+        </div>
+        <div class="arch-link"></div>
+        <div class="al l2">
+          <div class="al-label"><span class="n">02</span><b>业务应用能力</b><em>8 项可复用业务组件</em></div>
+          <div class="chips2"><span>政策要点抽取与解读</span><span>政策影响研判</span><span>多维度风险预警分析</span><span>企业结构化尽调</span><span>多模型融合智能审核</span><span>跨文档一致性核验</span><span>场景化智能体构建</span><span>智能问答</span></div>
+        </div>
+        <div class="arch-link"></div>
+        <div class="al l3">
+          <div class="al-label"><span class="n">03</span><b>大模型能力</b><em>10 项模型与检索能力</em></div>
+          <div class="chips3"><span>语义检索</span><span>内容比对</span><span>观点相似度匹配</span><span>引文溯源</span><span>带版式翻译</span><span>意图识别</span><span>多轮对话</span><span>智能问答</span><span>智能推荐</span><span>结构化分析</span></div>
+        </div>
+        <div class="arch-link"></div>
+        <div class="al l4">
+          <div class="al-label"><span class="n">04</span><b>基础数据治理</b><em>9 项数据加工能力</em></div>
+          <div class="chips4"><span>语料清洗</span><span>多级分类打标</span><span>主题标签抽取</span><span>向量索引构建</span><span>结构化摘要提取</span><span>事实抽取</span><span>图表公式解析</span><span>多源数据汇聚</span><span>口语化适配</span></div>
+        </div>
+      </div>
+
+      <footer class="ft">
+        <span>数智创新中心 · 数智研创团队</span>
+        <span class="pg"><b>13</b><i>/</i>16</span>
+      </footer>
+    </section>
+
+    <!-- ============ 14 知识产权 ============ -->
+    <section class="slide">
+      <div class="ghost">05</div>
+      <header class="head">
+        <div class="head-left">
+          <div class="sec"><div class="sec-num">05</div><div class="sec-name">知识产权</div></div>
+          <div class="head-text"><h2>知识产权：<em>专利 · 备案 · 软著</em></h2></div>
+        </div>
+        <div class="brand"><img src="assets/logo-brand.png?v=3" alt="中经社"></div>
+      </header>
+      <div class="head-rule"></div>
+
+      <div class="ip3">
+        <div class="ipcol soft">
+          <div class="cnt">2</div>
+          <h3>软件著作权</h3>
+          <p class="sub">2 项已登记</p>
+          <div class="cert">
+            <div class="cert-top"><span class="k">软著 01</span></div>
+            <b>《政策快享智能体平台》</b>
+            <div class="foot">软件著作权登记</div>
+            <span class="wm">01</span>
+          </div>
+          <div class="cert">
+            <div class="cert-top"><span class="k">软著 02</span></div>
+            <b>《政务导办智能体平台》</b>
+            <div class="foot">软件著作权登记</div>
+            <span class="wm">02</span>
+          </div>
+        </div>
+
+        <div class="ipcol reg">
+          <div class="cnt">3</div>
+          <h3>生成式 AI 服务登记</h3>
+          <p class="sub">3 项已备案</p>
+          <div class="reg-head"><span>服务名称</span><span>备案状态</span></div>
+          <div class="reg-row"><span>政务导办 AI</span><em>已备案</em></div>
+          <div class="reg-row"><span>政策快享 AI</span><em>已备案</em></div>
+          <div class="reg-row"><span>政务智审 AI</span><em>已备案</em></div>
+          <p class="ipnote"><b>合规上线运行</b>三项 AI 均通过北京市网信办生成式人工智能服务登记。</p>
+        </div>
+
+        <div class="ipcol pat">
+          <div class="cnt">4</div>
+          <h3>技术发明专利</h3>
+          <p class="sub">4 项交底书已提交</p>
+          <div class="pat-item"><div class="k">交底书 01</div><div class="t">《一种基于文档内部代数恒等关系的抽取结果错误定位与定向重抽方法、装置及存储介质》</div></div>
+          <div class="pat-item"><div class="k">交底书 02</div><div class="t">《一种基层矛盾纠纷诉求的风险量化评估与重复诉求聚类方法及系统》</div></div>
+          <div class="pat-item"><div class="k">交底书 03</div><div class="t">《一种多模型融合、证据链可溯源的材料审核方法及系统》</div></div>
+          <div class="pat-item"><div class="k">交底书 04</div><div class="t">《一种基于页级归属与字段触发反推的材料包齐备性判定及缺件定位方法、装置及存储介质》</div></div>
+        </div>
+      </div>
+
+      <footer class="ft">
+        <span>数智创新中心 · 数智研创团队</span>
+        <span class="pg"><b>14</b><i>/</i>16</span>
+      </footer>
+    </section>
+
+    <!-- ============ 15 一点思考 ============ -->
+    <section class="slide">
+      <div class="ghost">06</div>
+      <header class="head">
+        <div class="head-left">
+          <div class="sec"><div class="sec-num">06</div><div class="sec-name">一点思考</div></div>
+          <div class="head-text"><h2 class="long">把 AI 能力长在业务优势上，把项目交付做成<em>能力经营</em></h2></div>
+        </div>
+        <div class="brand"><img src="assets/logo-brand.png?v=3" alt="中经社"></div>
+      </header>
+      <div class="head-rule"></div>
+
+      <div class="trend"><b>三阶跃迁</b>从交付项目<i></i>到经营能力</div>
+
+      <div class="ladder">
+        <article class="step s1">
+          <div class="no">01</div>
+          <h3>在业务优势上做乘法</h3>
+          <p>以业务理解、数据积累和客户信任为底座，用“业务洞察 × AI 能力”形成组合拳，提升差异化与可复制性。</p>
+          <span class="wm">01</span>
+        </article>
+        <article class="step s2">
+          <div class="no">02</div>
+          <h3>在特色场景中谋蓝海</h3>
+          <p>聚焦中经社真正的优势业务场景，把优势场景做深做透，从单点项目走向产品线和持续运营。</p>
+          <span class="wm">02</span>
+        </article>
+        <article class="step s3">
+          <div class="no">03</div>
+          <h3>把交付沉淀为资产</h3>
+          <p>将智能体、技能库、知识库、审核规则和交付方法标准化、资产化，推动从“交项目”向“经营能力”升级。</p>
+          <span class="wm">03</span>
+        </article>
+      </div>
+      <div class="think-band"><b>有所为有所不为</b>聚焦高价值场景、可复制能力、可信合规底线，以 AI 乘法放大自身业务优势。</div>
+
+      <footer class="ft">
+        <span>数智创新中心 · 数智研创团队</span>
+        <span class="pg"><b>15</b><i>/</i>16</span>
+      </footer>
+    </section>
+
+    <!-- ============ 16 结尾 ============ -->
+    <section class="slide end">
+      <div class="end-brand"><img src="assets/logo-brand.png?v=3" alt="中经社"></div>
+      <div class="end-year">2026</div>
+      <div class="end-body">
+        <div class="end-kicker">数智创新中心 · 数智研创团队</div>
+        <h1>把能力做成资产<br>把交付做成经营</h1>
+        <div class="end-line"></div>
+        <div class="end-org">2026 年 12 月</div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <span class="lb-close">点击任意位置关闭</span>
+  <img src="assets/arch.png" alt="智慧丰台AI大基座总体架构">
+</div>
+
+<div class="nav">
+  <button id="prev" aria-label="上一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"></path></svg></button>
+  <button id="next" aria-label="下一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<div id="hint" class=""><b>← →</b> 翻页 &nbsp;·&nbsp; 共 16 页</div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var stage = document.getElementById('stage');
+  var progress = document.getElementById('progress');
+  var hint = document.getElementById('hint');
+  var lightbox = document.getElementById('lightbox');
+  var idx = 0;
+
+  function fit(){
+    var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = 'scale(' + s + ')';
+  }
+  function show(n, keepHash){
+    idx = (n + slides.length) % slides.length;
+    slides.forEach(function(s, i){ s.classList.toggle('active', i === idx); });
+    progress.style.width = ((idx + 1) / slides.length * 100) + '%';
+    hint.classList.toggle('hide', idx === 0);
+    document.title = (idx + 1) + ' / ' + slides.length + ' · 数智研创团队工作汇报';
+    var dv = document.getElementById('demoVideo');
+    if(dv && idx !== 6 && !dv.paused){ dv.pause(); }
+    if(!keepHash && history.replaceState){
+      try { history.replaceState(null, '', '#' + (idx + 1)); } catch(e) {}
+    }
+  }
+  function openLightbox(src, alt){
+    if(src){
+      var im = lightbox.querySelector('img');
+      im.src = src;
+      im.alt = alt || '';
+    }
+    lightbox.classList.add('open');
+  }
+  function closeLightbox(){ lightbox.classList.remove('open'); }
+
+  document.getElementById('prev').addEventListener('click', function(){ show(idx - 1); });
+  document.getElementById('next').addEventListener('click', function(){ show(idx + 1); });
+  document.getElementById('archFrame').addEventListener('click', function(){
+    openLightbox('assets/arch.png', '智慧丰台AI大基座总体架构');
+  });
+
+  var zoomables = document.querySelectorAll('.app-shot img,.panel-shot img,.s1 img,.s2 img,.s3 img,.s4 img');
+  Array.prototype.forEach.call(zoomables, function(im){
+    im.addEventListener('click', function(e){
+      e.stopPropagation();
+      openLightbox(im.getAttribute('src'), im.alt);
+    });
+  });
+
+  lightbox.addEventListener('click', closeLightbox);
+
+  var demoVideo = document.getElementById('demoVideo');
+  var playBtn = document.getElementById('playBtn');
+  var vidWrap = document.getElementById('vidWrap');
+  if(playBtn && demoVideo){
+    playBtn.addEventListener('click', function(){
+      demoVideo.controls = true;
+      demoVideo.play();
+    });
+    demoVideo.addEventListener('play', function(){ vidWrap.classList.add('playing'); });
+  }
+
+  document.addEventListener('keydown', function(e){
+    if(lightbox.classList.contains('open')){
+      if(e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeLightbox(); }
+      return;
+    }
+    if(['ArrowRight','ArrowDown','PageDown',' '].indexOf(e.key) > -1){ e.preventDefault(); show(idx + 1); }
+    else if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key) > -1){ e.preventDefault(); show(idx - 1); }
+    else if(e.key === 'Home'){ show(0); }
+    else if(e.key === 'End'){ show(slides.length - 1); }
+  });
+
+  var wheelLock = false;
+  window.addEventListener('wheel', function(e){
+    if(lightbox.classList.contains('open') || wheelLock || Math.abs(e.deltaY) < 18) return;
+    wheelLock = true;
+    show(idx + (e.deltaY > 0 ? 1 : -1));
+    setTimeout(function(){ wheelLock = false; }, 650);
+  }, {passive:true});
+
+  var sx = 0, sy = 0;
+  window.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+  window.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(idx + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', function(){
+    var h = parseInt(location.hash.replace('#', ''), 10);
+    if(!isNaN(h)) show(h - 1, true);
+  });
+  fit();
+  var start = parseInt(location.hash.replace('#', ''), 10);
+  show(isNaN(start) ? 0 : start - 1, true);
+})();
+</script>
+
+
+
+
+</body></html>
