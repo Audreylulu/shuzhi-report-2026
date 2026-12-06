@@ -178,7 +178,7 @@ body{background:#02060e;color:var(--text);font-family:var(--font);overflow:hidde
 
 /* ---------- 第4页 单轴时间线 ---------- */
 .s4{display:flex;flex-direction:column}
-.phase-row{display:grid;grid-template-columns:3fr 4fr 1fr;margin-top:20px;height:auto}
+.phase-row{display:grid;grid-template-columns:2fr 4fr 2.35fr;margin-top:20px;height:auto}
 .pband{position:relative;padding:10px 16px 0;border-top:1px solid rgba(96,170,255,.38)}
 .pband::before{content:"";position:absolute;left:0;top:-3px;width:6px;height:6px;background:var(--pc,var(--cyan))}
 .pband::after{content:"";position:absolute;left:0;top:26px;width:1px;height:92px;
@@ -211,7 +211,7 @@ body{background:#02060e;color:var(--text);font-family:var(--font);overflow:hidde
 .node.final .dot::before{content:"";position:absolute;width:34px;height:34px;border:1px solid rgba(227,186,116,.4);border-radius:50%}
 .node.final .desc{max-width:124px;padding:0;font-size:13px;font-weight:700;color:#f6e3bd;
   border:none;background:transparent}
-.ps-wrap{display:grid;grid-template-columns:3fr 4fr 1.75fr;border-top:1px solid var(--line);margin-top:4px;flex:0 0 auto}
+.ps-wrap{display:grid;grid-template-columns:2fr 4fr 2.35fr;border-top:1px solid var(--line);margin-top:4px;flex:0 0 auto}
 .ps{position:relative;display:flex;align-items:center;gap:13px;padding:15px 18px;
   border-right:1px solid rgba(104,158,222,.14);overflow:hidden}
 .ps:last-child{border-right:none}
@@ -301,7 +301,7 @@ body{background:#02060e;color:var(--text);font-family:var(--font);overflow:hidde
 .mini-chips{display:flex;flex-wrap:wrap;gap:3px}
 .mini-chips span{font-size:9.2px;line-height:1;padding:3px 5px;border-radius:2px;color:#cfe2f7;
   background:rgba(26,62,108,.45);border:1px solid rgba(96,158,222,.2);white-space:nowrap}
-.mini-band.app .mini-chips span{border-color:rgba(78,215,232,.3)}
+.mini-band.app .mini-chips span{border-color:rgba(227,186,116,.55);color:#f3d49b;background:rgba(227,186,116,.1)}
 .mini-band.infra .mini-chips span{border-color:rgba(227,186,116,.28);color:#e8d5b0}
 .app-shot{position:relative;z-index:1;flex:1;min-height:0;margin-top:14px;display:flex;align-items:center;justify-content:center}
 .app-shot img,.panel-shot img,.s1 img,.s2 img,.s3 img,.s4 img{cursor:zoom-in;transition:filter .2s}
@@ -361,7 +361,7 @@ body{background:#02060e;color:var(--text);font-family:var(--font);overflow:hidde
 .node.key .date{font-size:26px}
 .node.final .date{font-size:34px}
 .tl-grid{grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,1.35fr)}
-.phase-row{grid-template-columns:3fr 4fr 1.35fr}
+.phase-row{grid-template-columns:2fr 4fr 2.35fr}
 .node .desc{font-size:14px;line-height:1.6;max-width:142px}
 .node.key{padding:0 2px}
 .node.key .desc{max-width:150px}
@@ -429,10 +429,10 @@ body{background:#02060e;color:var(--text);font-family:var(--font);overflow:hidde
 .gy-row.r27{flex:1.08;border-color:rgba(227,186,116,.5);background:linear-gradient(100deg,rgba(64,48,22,.42),rgba(9,22,40,.9) 62%);box-shadow:0 0 30px rgba(227,186,116,.1)}
 .gy-row .yw{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border-right:1px solid rgba(104,158,222,.2);padding-right:18px;height:100%}
 .gy-row .y{font-family:var(--display);font-size:52px;font-weight:800;line-height:.95;color:rgba(90,170,255,.34);letter-spacing:1px}
-.gy-row .yl{display:flex;align-items:center;gap:8px;margin-top:6px;white-space:nowrap}
+.gy-row .yl{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:6px;white-space:nowrap}
 .gy-row h3{margin:0;font-size:18px;letter-spacing:.5px}
 .gy-row .role{font-size:14px;color:var(--cyan);letter-spacing:.5px}
-.gy-row ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 30px;font-size:14.5px;line-height:1.66;color:var(--dim)}
+.gy-row ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:4px;font-size:14.5px;line-height:1.66;color:var(--dim)}
 .gy-row li{position:relative;padding-left:11px}
 .gy-row li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;background:var(--cyan)}
 .gy-row.r27 .y{color:rgba(227,186,116,.6)}
@@ -721,23 +721,6 @@ body{background:#02060e;color:var(--text);font-family:var(--font);overflow:hidde
           </ul>
         </article>
 
-        <article class="kcard" style="--ac:#4c9cf0;--ac-soft:rgba(76,156,240,.12)">
-          <div class="kwm">拓</div>
-          <div class="kc-head">
-            <div class="seal">拓</div>
-            <h3>产品能力在两地省网环境上线</h3>
-          </div>
-          <div class="kc-stats">
-            <div class="s"><div class="n hl">69%→91%</div><div class="l">福建问答</div></div>
-            <div class="s"><div class="n gold">35<i>天</i></div><div class="l">盐池惠企直通平台</div></div>
-          </div>
-          <ul class="kl">
-            <li>福建“高效办成一件事”智能导办 <b>10 月 20 日</b>上线试用版，69 项问答已接入<b>福建省政府网门户</b>，智能问答准确率由 <b>69% 提升至 91%</b></li>
-            <li>宁夏盐池县惠企直通平台 <b>9 月 11 日</b>成功中标，<b>35 天</b>跑通申报业务闭环</li>
-            <li>青岛政务导办智能体 8 月完成搭建上线，事项匹配准确率由 <b>67% 提升至 87%</b></li>
-          </ul>
-        </article>
-
         <article class="kcard" style="--ac:#e3ba74;--ac-soft:rgba(227,186,116,.12)">
           <div class="kwm">打</div>
           <div class="kc-head">
@@ -752,6 +735,23 @@ body{background:#02060e;color:var(--text);font-family:var(--font);overflow:hidde
           <ul class="kl">
             <li>丰速办智能预填、智能预审、自助办理、帮办代办<b>全流程跑通</b></li>
             <li>多主体材料识别精度全面达标 <b>95% 以上</b></li>
+          </ul>
+        </article>
+
+        <article class="kcard" style="--ac:#4c9cf0;--ac-soft:rgba(76,156,240,.12)">
+          <div class="kwm">拓</div>
+          <div class="kc-head">
+            <div class="seal">拓</div>
+            <h3>产品能力在两地省网环境上线</h3>
+          </div>
+          <div class="kc-stats">
+            <div class="s"><div class="n hl">69%→91%</div><div class="l">福建问答</div></div>
+            <div class="s"><div class="n gold">35<i>天</i></div><div class="l">盐池惠企直通平台</div></div>
+          </div>
+          <ul class="kl">
+            <li>福建“高效办成一件事”智能导办 <b>10 月 20 日</b>上线试用版，69 项问答已接入<b>福建省政府网门户</b>，智能问答准确率由 <b>69% 提升至 91%</b></li>
+            <li>宁夏盐池县惠企直通平台 <b>9 月 11 日</b>成功中标，<b>35 天</b>跑通申报业务闭环</li>
+            <li>青岛政务导办智能体 8 月完成搭建上线，事项匹配准确率由 <b>67% 提升至 87%</b></li>
           </ul>
         </article>
 
@@ -903,20 +903,12 @@ body{background:#02060e;color:var(--text);font-family:var(--font);overflow:hidde
           <p class="quote">“移动窗口 · <b>智办随行</b>”</p>
           <p>依托智能预填、智能预审等系列政务智能体，打造具备<b>自主感知、主动决策、自动执行</b>能力的智能体集群，初步搭建智慧丰台AI能力基座。</p>
           <p>结合用户画像与历史标签，主动预判办事需求，利用证照识别智能体实现字段智能预填，由智能体秒级校验材料，将问题前置发现，避免群众反复跑腿。服务过程中<b>丰小政7×24小时在线</b>，随时响应问办件、进度查询等场景需求。对于区级<b>1300余项事项</b>，智能体可一键发起帮代办，远程协同专家进行视频共享，实现窗口前移。重点企业还能通过绿色通道直达诉求。整个流程从智能身份识别、智能预填、智能预审到办结推送，全程透明，待办全屏展示，进度同步推送，真正实现<b>精准、高效、主动</b>的智能政务服务。</p>
-          <div class="tags"><span>自主感知</span><span>主动决策</span><span>自动执行</span></div>
-          <div class="flow">
-            <b>智能身份识别</b><b>智能预填</b><b>智能预审</b><b>办结推送</b>
-          </div>
         </div>
 
         <div class="arch-wrap">
-          <div class="arch-cap">智慧丰台AI大基座总体架构<span>点击查看大图</span></div>
+          <div class="arch-cap">智慧丰台AI大基座总体架构</div>
           <div class="arch-frame" id="archFrame">
             <img src="assets/arch.png" alt="智慧丰台AI大基座总体架构">
-            <div class="zoom-hint">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15 15l5 5M10.5 7.5v6M7.5 10.5h6"></path></svg>
-              点击放大
-            </div>
           </div>
         </div>
       </div>
@@ -967,7 +959,7 @@ body{background:#02060e;color:var(--text);font-family:var(--font);overflow:hidde
           <div class="big-wm">02</div>
           <div class="big-hd"><span class="no">02</span><h3>算法技能</h3></div>
           <div class="big-stats">
-            <div><div class="n c1">8<em>项</em></div><div class="l">技能能力</div></div>
+            <div><div class="n c1">8<em>项</em></div><div class="l">skill 能力</div></div>
             <div><div class="n c3">95<em>%</em></div><div class="l">识别率</div></div>
           </div>
           <ul class="blist">
@@ -978,8 +970,8 @@ body{background:#02060e;color:var(--text);font-family:var(--font);overflow:hidde
           <div class="mini">
             <div class="mini-hd"><i></i>总体架构</div>
             <div class="mini-band app">
-              <div class="mini-label">核心应用</div>
-              <div class="mini-chips"><span>预审事项</span><span>公司注销登记注册</span><span>公司变更登记注册</span><span>市场主体备案事项</span><span>道路货物运输年审</span></div>
+              <div class="mini-label">预审事项</div>
+              <div class="mini-chips"><span>公司注销登记注册</span><span>公司变更登记注册</span><span>市场主体备案事项</span><span>道路货物运输年审</span></div>
             </div>
             <div class="mini-band">
               <div class="mini-label">交互 / 数据层</div>
@@ -987,11 +979,11 @@ body{background:#02060e;color:var(--text);font-family:var(--font);overflow:hidde
             </div>
             <div class="mini-band">
               <div class="mini-label">智能体编排层</div>
-              <div class="mini-chips"><span>任务分解智能体</span><span>路径规划智能体</span><span>多智能体协同</span><span>记忆管理</span></div>
+              <div class="mini-chips"><span>任务分解 Agent</span><span>路径规划 Agent</span><span>多 Agent 协同</span><span>记忆管理</span></div>
             </div>
             <div class="mini-band">
-              <div class="mini-label">技能功能</div>
-              <div class="mini-chips"><span>材料审核技能</span><span>版面分析技能</span><span>合规校验技能</span><span>多源融合校验技能</span><span>规则推理技能</span><span>异常检测技能</span><span>实体提取技能</span><span>数据核验技能</span></div>
+              <div class="mini-label">skill 功能</div>
+              <div class="mini-chips"><span>材料审核skill</span><span>版面分析skill</span><span>合规校验skill</span><span>多源融合校验skill</span><span>规则推理skill</span><span>异常检测skill</span><span>实体提取skill</span><span>数据核验skill</span></div>
             </div>
             <div class="mini-band infra">
               <div class="mini-label">基础设施</div>
@@ -1260,7 +1252,7 @@ body{background:#02060e;color:var(--text);font-family:var(--font);overflow:hidde
       <div class="ghost">04</div>
       <header class="head">
         <div class="head-left">
-          <div class="sec"><div class="sec-num">04</div><div class="sec-name">技术底座</div></div>
+          <div class="sec"><div class="sec-num">04</div><div class="sec-name">产品能力</div></div>
           <div class="head-text"><h2>四层<em>技术能力体系</em></h2></div>
         </div>
         <div class="brand"><img src="assets/logo-brand.png?v=3" alt="中经社"></div>
