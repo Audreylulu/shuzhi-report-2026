@@ -298,10 +298,12 @@ body{background:#02060e;color:var(--text);font-family:var(--font);overflow:hidde
   background:rgba(8,22,42,.55);border:1px solid rgba(86,142,212,.14);border-radius:2px}
 .mini-label{flex:0 0 66px;font-size:9.8px;font-weight:700;color:#d6e8fb;line-height:1.4;
   border-right:1px solid rgba(104,158,222,.18);padding-right:5px}
-.mini-chips{display:flex;flex-wrap:wrap;gap:3px}
+.mini-chips{display:flex;flex-wrap:wrap;gap:2px}
 .mini-chips span{font-size:9.2px;line-height:1;padding:3px 5px;border-radius:2px;color:#cfe2f7;
   background:rgba(26,62,108,.45);border:1px solid rgba(96,158,222,.2);white-space:nowrap}
-.mini-band.app .mini-chips span{border-color:rgba(227,186,116,.55);color:#f3d49b;background:rgba(227,186,116,.1)}
+.mini-band.app .mini-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.mini-band.app .mini-chips span{border-color:rgba(227,186,116,.55);color:#f3d49b;background:rgba(227,186,116,.1);
+  white-space:normal;text-align:center;line-height:1.32;padding:3px 2px}
 .mini-band.infra .mini-chips span{border-color:rgba(227,186,116,.28);color:#e8d5b0}
 .app-shot{position:relative;z-index:1;flex:1;min-height:0;margin-top:14px;display:flex;align-items:center;justify-content:center}
 .app-shot img,.panel-shot img,.s1 img,.s2 img,.s3 img,.s4 img{cursor:zoom-in;transition:filter .2s}
@@ -388,7 +390,7 @@ body{background:#02060e;color:var(--text);font-family:var(--font);overflow:hidde
 .blist{font-size:14px;line-height:1.6}
 .mini-hd{font-size:14px}
 .mini-label{flex:0 0 80px;font-size:14px;line-height:1.25}
-.mini-chips span{font-size:14px;padding:3px 5px}
+.mini-chips span{font-size:14px;padding:3px 4px}
 .mini-band{padding:3px 6px;gap:5px}
 .app-cap{font-size:14px}
 .app-cap b{font-size:14px}
@@ -401,7 +403,7 @@ body{background:#02060e;color:var(--text);font-family:var(--font);overflow:hidde
 /* ---------- 第6页 事项分组 ---------- */
 .dgroup{font-size:14px;font-weight:700;letter-spacing:1px;color:#9fc4ee;margin:6px 0 2px}
 .dgroup:first-child{margin-top:0}
-.tri{grid-template-columns:1.15fr 1.65fr 0.9fr}
+.tri{grid-template-columns:1.15fr 1.75fr 0.8fr}
 
 /* ---------- 第7页 丰速办界面 ---------- */
 .p7{margin-top:14px}
@@ -968,7 +970,6 @@ body{background:#02060e;color:var(--text);font-family:var(--font);overflow:hidde
             <li>多主体材料识别精度全面达标 <b>95%以上</b></li>
           </ul>
           <div class="mini">
-            <div class="mini-hd"><i></i>总体架构</div>
             <div class="mini-band app">
               <div class="mini-label">预审事项</div>
               <div class="mini-chips"><span>公司注销登记注册</span><span>公司变更登记注册</span><span>市场主体备案事项</span><span>道路货物运输年审</span></div>
